@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+:root{--ink:#103953;--sea:#006969;--coral:#ff674e}
+body{margin:0;background:#f4fbf9;color:var(--ink);font:1rem/1.9 system-ui,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
+header{background:linear-gradient(128deg,#00517a,#007977);color:white;border-bottom:5px solid #ffcd63}
+.wrap,main,footer{width:min(100% - 36px,44rem);margin:auto}
+.wrap{padding:2.25rem 0 1.9rem}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap;margin:0 0 1.8rem;align-items:center}
+nav strong{margin-right:auto;font:900 1.3rem/1 system-ui;letter-spacing:-.05em;display:flex;align-items:center;gap:.55rem}
+nav strong:before{content:"";display:block;width:1.9rem;height:1.9rem;border-radius:50%;background:repeating-conic-gradient(from -20deg,#fff 0deg 40deg,var(--coral) 40deg 90deg);mask:radial-gradient(circle,transparent 37%,black 40%);transform:rotate(10deg)}
+a{color:#006471;text-underline-offset:.22em}
+header a{color:white;font-weight:700;font-size:.9rem}
+h1,h2,p{margin:0} h1{font-size:clamp(1.45rem,5.5vw,2rem);line-height:1.45}
+header p{font-size:.89rem;margin:.5rem 0 0}
+main{padding:2rem 0}
+h2{font-size:1.19rem;border-left:5px solid var(--coral);padding-left:.75rem;line-height:1.5;margin:1.8rem 0 .7rem}
+p+p{margin-top:.75rem}
+.lead{background:white;border:1px solid #c3e8df;padding:1rem 1.2rem;border-radius:1rem}
+footer{padding:1.15rem 0 3rem;border-top:1px solid #abd4cd;color:#365c6e;font-size:.9rem}
+nav a:focus-visible, a:hover{text-decoration-thickness:3px}
