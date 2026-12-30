@@ -130,9 +130,20 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <time datetime="2026-12-23">制定日　2026年12月23日</time>
 <section>
 <h2>ゲームの記録と年齢の設定</h2>
-<p>独自のアカウント登録は不要です。面の進み具合、コイン、体力、音などの設定は端末に保存します。これらのプレイ記録を開発者のサーバーに送ることはありません。端末のアプリデータを消去するか、アプリを削除すると、端末内の記録を消去できます。</p>
+<p>独自のアカウント登録は不要です。面の進み具合、コイン、体力、音などの設定は端末に保存します。iPhone版で順位表やハート交換を利用したときの通信については、以下をご覧ください。端末のアプリデータを消去するか、アプリを削除すると、端末内の記録を消去できます。</p>
 <p>iPhone版（1.0.3以降）では、ランキングに参加すると、クリアした一番先の面を Apple の Game Center に送ります。Game Center の表示名と記録はほかのプレイヤーにも見え、アプリを削除しても Apple 側に残ります。フレンドへのアクセスを許可すると、フレンドの表示名と記録を順位表に表示します。</p>
 <p>最初に遊ぶ人の年齢区分を選びます。年齢の数字や生年月日は保存しません。端末には保護設定の要否を保存し、広告の取り扱いと外部リンクの表示を切り替えます。iPhone版では購入・復元ボタンの表示にも使います。18歳未満の方と「答えない」を選んだ方には保護設定を適用します。マップの「設定」で遊ぶ人を交代できます。</p>
+</section>
+<section>
+<h2>フレンドとのハート交換</h2>
+<p>iPhone版1.0.4以降で、18歳以上の設定を選び、Game Centerのフレンド機能が使える方が任意で利用できます。「同意してひらく」を選ぶと、一覧の確認とハートの受け渡しのため、このゲーム専用のサーバー（Cloudflare）にあなたと対象のフレンド（最大100人）のGame Center識別子、Appleの本人確認用の署名などの情報、操作内容を送ります。</p>
+<p>贈る相手を選ぶ前の一覧確認でも送信します。対象が0人の場合、一覧確認では送信しません。このゲームにフレンド情報の利用を許可すると、自分がハート画面を開いていなくても、フレンドの操作で自分の識別子が送られたり、ハートが届いたりすることがあります。</p>
+<p>氏名、表示名、電話番号、メールアドレスはこのサーバーに送りません。端末の連絡先も読みません。ハート交換の情報を広告や他社のアプリ・サイトでの行動の追跡には使いません。</p>
+<p>サーバーでは識別子を秘密の鍵で変換し、同じ人からの操作を照合します。元の識別子とフレンド一覧はデータベースに保存しません。IPアドレスを変換した値を使って連続アクセスを制限します。</p>
+<p>誰が誰にいつ贈ったかを記録します。受け取り済みのハートは一覧から削除します。未受け取りのハートは送信から30日で期限が切れます。</p>
+<p>二重の回復を防ぐため、受取番号や個数などを30日間保存します。連続送信を防ぐための送受信者と時刻の記録は1時間、本人確認と操作の重複を調べる記録は原則10分間です。期限を過ぎた記録は定期的に削除します。</p>
+<p>利用をやめるときは戻って画面を閉じてください。同じ起動中に開き直すと再確認せず一覧を更新します。同意を取り消すにはアプリを完全に終了し、次回は同意せずに戻ってください。iPhoneの「設定」のGame Centerでフレンドリストの共有も停止できます。</p>
+<p>アプリを削除しても受け渡しの記録は上記の期間残ることがあります。1.0.4ではサーバーの記録をゲーム内から直接削除できません。確認・削除のご相談はこのページ下部の窓口へお願いします。パスワードや確認コードは送らないでください。</p>
 </section>
 <section>
 <h2>広告とプライバシーの選択</h2>
@@ -172,9 +183,20 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <time datetime="2026-12-23">Effective December 23, 2026</time>
 <section>
 <h2>Game data and age settings</h2>
-<p>You don’t need a separate game account. Level progress, coins, lives and preferences such as sound settings are stored on your device. We don’t send this game data to the developer’s servers. To erase it, clear the app’s data or delete the app.</p>
+<p>You don’t need a separate game account. Level progress, coins, lives and preferences such as sound settings are stored on your device. The sections below explain what your iPhone sends when you use the leaderboard or exchange hearts. To erase it, clear the app’s data or delete the app.</p>
 <p>On iPhone (version 1.0.3 and later), if you join the leaderboard, the game sends the highest level you’ve cleared to Apple’s Game Center. Other players can see your Game Center display name and score. Apple retains them even if you delete the app. If you allow access to your friends list, the leaderboard shows your friends’ display names and scores.</p>
 <p>When you first play, choose the player’s age group. We don’t save an exact age or date of birth. The device stores whether protective settings are needed. This determines how we handle ads and whether external links appear. On iPhone it also controls whether purchase and restore buttons appear. Protective settings apply to players under 18 and anyone who selects “Prefer not to say”. You can change players in “Settings” on the map.</p>
+</section>
+<section>
+<h2>Sending and receiving hearts</h2>
+<p>This feature is optional on iPhone version 1.0.4 or later. It’s available if you select the 18 or older age group and can use Game Center friends. When you choose “Agree and open”, the game sends your Game Center ID, the IDs of up to 100 eligible friends, verification data including Apple’s signature and details of your request to a dedicated game server on Cloudflare. This lets you check the list and exchange hearts.</p>
+<p>Checking the list sends this information even before you choose a recipient, unless there are no eligible friends. If you allow this game to access your Game Center friends, a friend’s actions may send your ID to the server or deliver a heart to you even if you never open the Hearts screen.</p>
+<p>The game doesn’t send names, display names, phone numbers or email addresses to this server or read your device’s contacts. We don’t use heart exchange data for advertising or to track you across other companies’ apps or websites.</p>
+<p>The server uses a secret key to transform IDs so it can recognize repeat requests from the same player. The database doesn’t store original IDs or friends lists. We use a transformed value of your IP address to limit repeated requests.</p>
+<p>We record who sent a heart to whom and when. Collected hearts leave the inbox. Unclaimed hearts expire 30 days after sending.</p>
+<p>To prevent duplicate credits, we keep collection reference numbers and quantities for 30 days. To limit repeated gifts, we keep sender, recipient and time records for one hour. Records used to detect repeat verification or actions generally last 10 minutes. We periodically delete expired records.</p>
+<p>Go back to close the screen and stop using the feature. Reopening it in the same session refreshes the list without asking again. To withdraw consent, fully quit the app and go back without agreeing next time. You can also turn off friends list sharing in Game Center settings on your iPhone.</p>
+<p>Deleting the app may leave exchange records on the server for the periods above. Version 1.0.4 has no in-game option to erase server records. To ask about access or deletion, contact us at the bottom of this page. Never send passwords or verification codes.</p>
 </section>
 <section>
 <h2>Ads and privacy choices</h2>
@@ -214,9 +236,20 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <time datetime="2026-12-23">제정일 2026년 12월 23일</time>
 <section>
 <h2>게임 기록 및 연령 설정</h2>
-<p>별도의 게임 계정을 만들 필요가 없습니다. 스테이지 진행 상황, 코인, 라이프, 소리 등의 설정은 기기에 저장합니다. 이러한 플레이 기록은 개발자의 서버로 보내지 않습니다. 기기에서 앱 데이터를 지우거나 앱을 삭제하면 기기에 저장된 기록을 지울 수 있습니다.</p>
+<p>별도의 게임 계정을 만들 필요가 없습니다. 스테이지 진행 상황, 코인, 라이프, 소리 등의 설정은 기기에 저장합니다. iPhone에서 순위표나 하트 교환을 이용할 때 전송되는 정보는 아래에 설명합니다. 기기에서 앱 데이터를 지우거나 앱을 삭제하면 기기에 저장된 기록을 지울 수 있습니다.</p>
 <p>iPhone 버전(1.0.3 이상)에서 순위표에 참여하면 클리어한 가장 높은 스테이지 번호를 Apple의 Game Center로 보냅니다. 다른 플레이어에게도 Game Center 표시 이름과 기록이 보이며, 앱을 삭제한 후에도 Apple에 남습니다. 친구 목록 접근을 허용하면 친구의 표시 이름과 기록을 순위표에 표시합니다.</p>
 <p>처음에 플레이어의 연령대를 선택합니다. 정확한 나이나 생년월일은 저장하지 않습니다. 보호 설정이 필요한지 여부를 기기에 저장해 광고 처리 방식과 외부 링크 표시 여부를 정합니다. iPhone에서는 구입 및 복원 버튼을 표시할지도 정합니다. 만 18세 미만이거나 ‘답하지 않음’을 선택한 분에게는 보호 설정을 적용합니다. 지도의 ‘설정’에서 플레이어를 바꿀 수 있습니다.</p>
+</section>
+<section>
+<h2>친구와 하트 주고받기</h2>
+<p>iPhone 1.0.4 이상에서 18세 이상으로 설정하고 Game Center 친구 기능을 사용할 수 있는 분만 선택적으로 이용할 수 있습니다. ‘동의하고 열기’를 누르면 목록 확인과 하트 교환을 위해 본인과 대상 친구 최대 100명의 Game Center 식별자, Apple 서명 등 본인 확인 정보 및 요청 내용을 Cloudflare에서 운영하는 게임 전용 서버로 보냅니다.</p>
+<p>대상 친구가 있으면 받을 사람을 고르기 전 목록을 확인할 때도 정보를 보냅니다. 친구 정보 접근을 허용하면 본인이 하트 화면을 열지 않아도 친구의 조작으로 본인의 식별자가 전송되거나 하트가 도착할 수 있습니다.</p>
+<p>이 서버에는 이름, 표시 이름, 전화번호, 이메일 주소를 보내지 않으며 기기의 연락처도 읽지 않습니다. 하트 교환 정보는 광고나 다른 회사의 앱 및 웹사이트에서의 활동 추적에 사용하지 않습니다.</p>
+<p>서버에서 비밀 키로 식별자를 변환해 같은 이용자의 요청을 구분합니다. 원래 식별자나 친구 목록은 데이터베이스에 저장하지 않습니다. 반복 요청을 제한하기 위해 IP 주소를 변환한 값을 사용합니다.</p>
+<p>누가 누구에게 언제 보냈는지 기록합니다. 받은 하트는 목록에서 삭제하고, 받지 않은 하트는 보낸 날부터 30일 후 만료됩니다.</p>
+<p>중복 지급을 막기 위해 수령 번호와 수량 등을 30일간 보관합니다. 연속 전송을 막기 위한 발신자, 수신자 및 시각 기록은 1시간, 본인 확인과 요청의 중복 확인용 기록은 보통 10분간 보관합니다. 보관 기간이 지난 기록은 정기적으로 삭제합니다.</p>
+<p>이용을 중단하려면 뒤로 가서 화면을 닫으세요. 같은 실행 중 다시 열면 다시 묻지 않고 목록을 갱신합니다. 동의를 철회하려면 앱을 완전히 종료하고 다음에는 동의하지 않고 돌아가세요. iPhone의 Game Center 설정에서 친구 목록 공유도 끌 수 있습니다.</p>
+<p>앱을 삭제해도 교환 기록은 위 기간 동안 서버에 남을 수 있습니다. 1.0.4에서는 게임에서 직접 서버 기록을 삭제할 수 없습니다. 기록 확인 및 삭제 문의는 페이지 하단의 연락처로 보내 주세요. 비밀번호나 인증 코드는 보내지 마세요.</p>
 </section>
 <section>
 <h2>광고 및 개인정보 보호 선택</h2>
@@ -256,9 +289,20 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <time datetime="2026-12-23">制定日期　2026 年 12 月 23 日</time>
 <section>
 <h2>遊戲紀錄與年齡設定</h2>
-<p>不需要另行註冊遊戲帳號。關卡進度、金幣、愛心、音效等設定都儲存在裝置上。我們不會將這些遊戲紀錄傳送到開發者的伺服器。清除裝置上的 App 資料或刪除 App 即可清除本機紀錄。</p>
+<p>不需要另行註冊遊戲帳號。關卡進度、金幣、愛心、音效等設定都儲存在裝置上。使用 iPhone 排行榜或互送愛心時傳送的資料，請參閱下文。清除裝置上的 App 資料或刪除 App 即可清除本機紀錄。</p>
 <p>在 iPhone 版（1.0.3 或以上版本）參加排行榜時，遊戲會將您通過的最高關卡傳送至 Apple 的 Game Center。其他玩家也能看到您在 Game Center 的顯示名稱和成績。即使刪除 App，Apple 仍會保留這些資訊。如果您允許存取好友名單，排行榜會顯示好友的顯示名稱和成績。</p>
 <p>首次遊玩時，請選擇玩家的年齡層。我們不會儲存確切年齡或出生日期。裝置會儲存是否需要啟用保護設定，以決定廣告的處理方式和是否顯示外部連結。iPhone 版也會據此決定是否顯示購買及恢復購買的按鈕。未滿 18 歲或選擇「不回答」的玩家均適用保護設定。您可以在地圖的「設定」中更換玩家。</p>
+</section>
+<section>
+<h2>與好友互送愛心</h2>
+<p>iPhone 版 1.0.4 起，選擇年滿 18 歲且可使用 Game Center 好友功能的玩家可以自行決定是否使用。點選「同意並開啟」後，為了查看清單和互送愛心，本遊戲會將你和最多 100 位符合條件的好友的 Game Center 識別碼、Apple 的驗證簽章等身分驗證資料及操作內容，傳送到使用 Cloudflare 的遊戲專用伺服器。</p>
+<p>只要有符合條件的好友，在選擇收件人之前查看清單時也會傳送資料。若你允許本遊戲存取好友資訊，即使沒開啟愛心畫面，好友的操作也可能使你的識別碼傳送到伺服器，或讓你收到愛心。</p>
+<p>本遊戲不會將姓名、顯示名稱、電話號碼或電子郵件地址傳送到此伺服器，也不會讀取裝置的聯絡人資訊。我們不會將愛心交換資料用於廣告或跨其他公司的 App 和網站追蹤你的行為。</p>
+<p>伺服器會用密鑰轉換識別碼，以便辨識同一位玩家的操作。資料庫不會儲存原始識別碼或好友清單。為限制重複請求，我們會使用經過轉換的 IP 位址值。</p>
+<p>我們會記錄誰在何時送給誰。領取後，愛心會從清單移除。未領取的愛心會在送出 30 天後到期。</p>
+<p>為了避免重複補充，領取編號和數量等資料會保存 30 天。為了防止連續贈送，寄件人、收件人及時間紀錄會保存 1 小時。用來檢查驗證或操作是否重複的紀錄通常保存 10 分鐘。過期紀錄會定期刪除。</p>
+<p>如要停止使用，請返回上一頁關閉畫面。在同一次啟動期間再次開啟，清單會自動更新，不會再次詢問。如要撤回同意，請完全關閉 App，下次不要同意，直接返回。你也可以在 iPhone 的 Game Center 設定中關閉好友列表分享。</p>
+<p>刪除 App 後，交換紀錄仍可能在上述期限內留存在伺服器。1.0.4 版無法直接從遊戲中刪除伺服器紀錄。如需查詢或刪除，請使用頁尾的聯絡方式。請勿傳送密碼或驗證碼。</p>
 </section>
 <section>
 <h2>廣告與隱私權選項</h2>
@@ -298,9 +342,20 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <time datetime="2026-12-23">Fecha de entrada en vigor  ·  23 de diciembre de 2026</time>
 <section>
 <h2>Datos de la partida y ajustes de edad</h2>
-<p>No necesitas crear una cuenta específica para el juego. El progreso en los niveles, las monedas, las vidas y preferencias como los ajustes de sonido se guardan en el dispositivo. Estos datos de la partida no se envían a los servidores del desarrollador. Puedes borrarlos si eliminas los datos de la app o desinstalas la app.</p>
+<p>No necesitas crear una cuenta específica para el juego. El progreso en los niveles, las monedas, las vidas y preferencias como los ajustes de sonido se guardan en el dispositivo. Más abajo explicamos qué datos envía tu iPhone al usar la clasificación o intercambiar vidas. Puedes borrarlos si eliminas los datos de la app o desinstalas la app.</p>
 <p>En iPhone (a partir de la versión 1.0.3), si participas en la clasificación, el juego envía a Game Center de Apple el nivel más alto que hayas superado. Otros jugadores pueden ver tu nombre de Game Center y tu puntuación. Apple los conserva aunque elimines la app. Si das acceso a tu lista de amigos, sus nombres y puntuaciones aparecerán en la clasificación.</p>
 <p>Al empezar, selecciona la franja de edad del jugador. No guardamos la edad exacta ni la fecha de nacimiento. El dispositivo guarda si se necesitan medidas de protección. Esto determina cómo se gestionan los anuncios y si se muestran los enlaces externos. En iPhone también determina si aparecen los botones de compra y restauración. Aplicamos estas medidas a los menores de 18 años y a quienes elijan «Prefiero no decirlo». Puedes cambiar de jugador en «Ajustes» desde el mapa.</p>
+</section>
+<section>
+<h2>Intercambiar vidas con amigos</h2>
+<p>Esta función es opcional en la versión 1.0.4 y posteriores para iPhone. Debes seleccionar el grupo de 18 años o más y poder usar los amigos de Game Center. Al tocar «Aceptar y abrir», se envían a un servidor del juego alojado en Cloudflare tu identificador de Game Center, los de hasta 100 amigos que cumplen los requisitos, datos de verificación como la firma de Apple y los detalles de la solicitud. Se usan para consultar la lista e intercambiar vidas.</p>
+<p>Si hay amigos disponibles, los datos se envían al consultar la lista, incluso antes de elegir a quién enviar una vida. Si permites el acceso a tus amigos, las acciones de un amigo pueden hacer que se envíe tu identificador o que recibas una vida aunque no abras la pantalla de vidas.</p>
+<p>No se envían nombres, nombres visibles, números de teléfono ni direcciones de correo electrónico a este servidor. No leemos tus contactos del dispositivo. No usamos los datos del intercambio para publicidad ni para rastrearte en apps o sitios de otras empresas.</p>
+<p>El servidor transforma los identificadores con una clave secreta para reconocer las solicitudes del mismo jugador. No guarda los identificadores originales ni la lista de amigos en la base de datos. Usamos un valor derivado de tu dirección IP para limitar las solicitudes repetidas.</p>
+<p>Registramos quién envió cada vida, a quién y cuándo. Las vidas recogidas desaparecen de la lista. Las demás caducan a los 30 días del envío.</p>
+<p>Conservamos las referencias de recogida y las cantidades durante 30 días para evitar abonos duplicados. Para limitar los envíos conservamos el remitente, el destinatario y la hora durante una hora. Los registros para detectar verificaciones u operaciones repetidas suelen durar 10 minutos. Eliminamos periódicamente los registros caducados.</p>
+<p>Para dejar de usar la función, vuelve atrás. Si la abres de nuevo en la misma sesión, la lista se actualiza sin volver a pedir permiso. Para retirar tu consentimiento, cierra la app por completo y vuelve atrás sin aceptar la próxima vez. También puedes dejar de compartir tu lista de amigos en los ajustes de Game Center del iPhone.</p>
+<p>Aunque elimines la app, los registros pueden permanecer en el servidor durante los plazos indicados. La versión 1.0.4 no permite borrarlos desde el juego. Para consultar o pedir la eliminación de datos, escríbenos a la dirección al pie de esta página. No envíes contraseñas ni códigos de verificación.</p>
 </section>
 <section>
 <h2>Anuncios y opciones de privacidad</h2>
@@ -340,9 +395,20 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <time datetime="2026-12-23">Vigente desde 23 de dezembro de 2026</time>
 <section>
 <h2>Dados do jogo e configuração de idade</h2>
-<p>Não é necessário criar uma conta própria para o jogo. O progresso nas fases, as moedas, as vidas e preferências como os ajustes de som ficam no aparelho. Não enviamos esses dados de jogo aos servidores do desenvolvedor. Para apagá-los, limpe os dados do app no aparelho ou apague o app.</p>
+<p>Não é necessário criar uma conta própria para o jogo. O progresso nas fases, as moedas, as vidas e preferências como os ajustes de som ficam no aparelho. Veja abaixo quais dados o iPhone envia ao usar a classificação ou trocar vidas. Para apagá-los, limpe os dados do app no aparelho ou apague o app.</p>
 <p>No iPhone (a partir da versão 1.0.3), se você participar do ranking, o jogo enviará ao Game Center da Apple o número da fase mais avançada que você concluiu. Outros jogadores podem ver seu nome de exibição no Game Center e sua pontuação. A Apple mantém essas informações mesmo se você apagar o app. Se permitir o acesso à sua lista de amigos, o ranking mostrará os nomes de exibição e as pontuações deles.</p>
 <p>Ao começar, escolha a faixa etária de quem vai jogar. Não salvamos a idade exata nem a data de nascimento. Salvamos no aparelho se é necessário ativar medidas de proteção. Isso define o tratamento dos anúncios e a exibição de links externos. No iPhone, também controla a exibição dos botões de compra e restauração. As medidas de proteção valem para menores de 18 anos e para quem escolhe “Prefiro não dizer”. Você pode trocar de jogador em “Opções” no mapa.</p>
+</section>
+<section>
+<h2>Trocar vidas com amigos</h2>
+<p>A troca de vidas é opcional no iPhone a partir da versão 1.0.4. É preciso selecionar a faixa de 18 anos ou mais e poder usar a função de amigos do Game Center. Ao tocar em “Concordar e abrir”, o jogo envia seu identificador do Game Center, os de até 100 amigos elegíveis, dados de verificação como a assinatura da Apple e detalhes da solicitação ao servidor exclusivo do jogo na Cloudflare. Esses dados permitem consultar a lista e trocar vidas.</p>
+<p>Se houver amigos elegíveis, os dados são enviados ao consultar a lista, mesmo antes de escolher quem vai receber a vida. Se você permitir o acesso aos amigos, uma ação de um amigo pode enviar seu identificador ao servidor ou fazer uma vida chegar até você, mesmo sem abrir a tela de vidas.</p>
+<p>Não enviamos nomes, nomes de exibição, telefones nem endereços de e-mail a esse servidor. Não lemos os contatos do aparelho. Não usamos dados da troca de vidas para anúncios nem para rastrear você em apps ou sites de outras empresas.</p>
+<p>O servidor transforma os identificadores com uma chave secreta para reconhecer solicitações da mesma pessoa. Não guardamos os identificadores originais nem a lista de amigos no banco de dados. Para limitar solicitações repetidas, usamos um valor derivado do endereço IP.</p>
+<p>Registramos quem enviou a vida, para quem e quando. As vidas recebidas saem da lista. As pendentes expiram 30 dias após o envio.</p>
+<p>Para evitar créditos em dobro, guardamos o número de referência e a quantidade recebida por 30 dias. Para limitar envios repetidos, guardamos remetente, destinatário e horário por uma hora. Os registros de verificação de identidade e de operações repetidas costumam durar 10 minutos. Excluímos periodicamente os registros vencidos.</p>
+<p>Volte à tela anterior para parar de usar a função. Se abrir a tela na mesma sessão, a lista será atualizada sem pedir permissão de novo. Para retirar o consentimento, feche o app por completo e, na próxima vez, volte sem concordar. Você também pode desativar o compartilhamento da lista de amigos nos ajustes do Game Center do iPhone.</p>
+<p>Mesmo depois de apagar o app, os registros podem ficar no servidor pelos prazos indicados. A versão 1.0.4 não permite apagá-los diretamente pelo jogo. Para solicitar acesso ou exclusão, use o contato no fim da página. Não envie senhas nem códigos de verificação.</p>
 </section>
 <section>
 <h2>Anúncios e escolhas de privacidade</h2>
@@ -382,9 +448,20 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <time datetime="2026-12-23">Gültig ab dem 23. Dezember 2026</time>
 <section>
 <h2>Spielstand und Alterseinstellung</h2>
-<p>Ein eigenes Spielkonto ist nicht nötig. Levelfortschritt, Münzen, Leben und Einstellungen wie der Ton werden auf deinem Gerät gespeichert. Diese Spieldaten werden nicht an die Server des Entwicklers gesendet. Du kannst sie auf deinem Gerät entfernen, indem du die App-Daten löschst oder die App deinstallierst.</p>
+<p>Ein eigenes Spielkonto ist nicht nötig. Levelfortschritt, Münzen, Leben und Einstellungen wie der Ton werden auf deinem Gerät gespeichert. Unten erfährst du, welche Daten dein iPhone bei der Nutzung der Rangliste und beim Austausch von Herzen sendet. Du kannst sie auf deinem Gerät entfernen, indem du die App-Daten löschst oder die App deinstallierst.</p>
 <p>Wenn du auf dem iPhone (ab Version 1.0.3) an der Rangliste teilnimmst, übermittelt das Spiel das höchste abgeschlossene Level an Apples Game Center. Andere Spieler können deinen Game-Center-Anzeigenamen und dein Ergebnis sehen. Apple speichert beides auch dann, wenn du die App löschst. Erlaubst du den Zugriff auf deine Freundesliste, erscheinen die Anzeigenamen und Ergebnisse deiner Freunde in der Rangliste.</p>
 <p>Zu Beginn wählst du die Altersgruppe der spielenden Person. Das genaue Alter und das Geburtsdatum werden nicht gespeichert. Auf dem Gerät wird gespeichert, ob Schutzeinstellungen erforderlich sind. Davon hängen der Umgang mit Werbung und die Anzeige externer Links ab. Auf dem iPhone steuert dies auch die Anzeige der Schaltflächen zum Kaufen und Wiederherstellen. Für Personen unter 18 Jahren und alle, die „Keine Angabe“ wählen, gelten die Schutzeinstellungen. Unter „Optionen“ auf der Karte kannst du die spielende Person wechseln.</p>
+</section>
+<section>
+<h2>Herzen mit Freunden tauschen</h2>
+<p>Diese freiwillige Funktion steht ab iPhone-Version 1.0.4 zur Verfügung, wenn du die Altersgruppe ab 18 Jahren gewählt hast und die Freundesfunktion von Game Center nutzen kannst. Mit „Zustimmen und öffnen“ sendet das Spiel deine Game Center-ID, die IDs von bis zu 100 berechtigten Freunden, Prüfdaten wie die Signatur von Apple und Angaben zur Anfrage an einen eigenen Spielserver bei Cloudflare. Das ermöglicht den Listenabruf und den Austausch von Herzen.</p>
+<p>Sind berechtigte Freunde vorhanden, werden die Daten bereits beim Abruf der Liste übermittelt, noch bevor du jemanden auswählst. Erlaubst du dem Spiel den Zugriff auf die Freundesliste, kann die Aktion eines Freundes deine ID an den Server übermitteln oder dir ein Herz bringen, auch wenn du den Herzbildschirm nie öffnest.</p>
+<p>Wir senden weder Namen noch Anzeigenamen, Telefonnummern oder E-Mail-Adressen an diesen Server und lesen keine Kontakte auf deinem Gerät aus. Die Daten aus dem Austausch werden weder für Werbung noch zum Tracking in Apps oder auf Websites anderer Unternehmen verwendet.</p>
+<p>Der Server wandelt die IDs mit einem geheimen Schlüssel um, damit er Anfragen derselben Person erkennen kann. Die ursprünglichen IDs und die Freundesliste werden nicht in der Datenbank gespeichert. Ein aus der IP-Adresse abgeleiteter Wert begrenzt wiederholte Anfragen.</p>
+<p>Wir speichern, wer wem wann ein Herz geschickt hat. Abgeholte Herzen verschwinden aus der Liste. Nicht abgeholte Herzen verfallen 30 Tage nach dem Versand.</p>
+<p>Um doppelte Gutschriften zu verhindern, speichern wir Abholnummern und Mengen 30 Tage lang. Zur Begrenzung von Sendungen speichern wir Absender, Empfänger und Zeitpunkt eine Stunde lang. Einträge zur Erkennung wiederholter Identitätsnachweise oder Anfragen bleiben in der Regel 10 Minuten erhalten. Abgelaufene Einträge werden regelmäßig gelöscht.</p>
+<p>Gehe zurück, um die Funktion zu verlassen. Beim erneuten Öffnen in derselben Sitzung aktualisiert sich die Liste ohne weitere Nachfrage. Um deine Einwilligung zu widerrufen, beende die App vollständig und gehe beim nächsten Mal zurück, ohne zuzustimmen. Die Freigabe der Freundesliste kannst du auch in den Game Center-Einstellungen des iPhone deaktivieren.</p>
+<p>Auch nach dem Löschen der App können die Einträge für die genannten Zeiträume auf dem Server bleiben. In Version 1.0.4 lassen sie sich nicht direkt im Spiel löschen. Für Auskunft oder Löschung nutze den Kontakt am Seitenende. Sende keine Passwörter oder Bestätigungscodes.</p>
 </section>
 <section>
 <h2>Werbung und Datenschutzeinstellungen</h2>
@@ -424,9 +501,20 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <time datetime="2026-12-23">En vigueur depuis le 23 décembre 2026</time>
 <section>
 <h2>Données de jeu et réglage de l’âge</h2>
-<p>Pas besoin de créer un compte propre au jeu. La progression dans les niveaux, les pièces, les vies et les préférences comme le réglage du son sont enregistrées sur l’appareil. Ces données de jeu ne sont pas envoyées aux serveurs du développeur. Pour les effacer de ton appareil, efface les données de l’app ou supprime l’app.</p>
+<p>Pas besoin de créer un compte propre au jeu. La progression dans les niveaux, les pièces, les vies et les préférences comme le réglage du son sont enregistrées sur l’appareil. Les sections suivantes expliquent quelles données ton iPhone envoie quand tu utilises le classement ou échanges des cœurs. Pour les effacer de ton appareil, efface les données de l’app ou supprime l’app.</p>
 <p>Sur iPhone (à partir de la version 1.0.3), si tu participes au classement, le jeu transmet à Game Center d’Apple le niveau le plus élevé que tu as terminé. Les autres joueurs peuvent voir ton pseudo Game Center et ton résultat. Apple conserve ces informations même si tu supprimes l’app. Si tu autorises l’accès à ta liste d’amis, leurs pseudos et leurs résultats figurent dans le classement.</p>
 <p>Au début, choisis la tranche d’âge de la personne qui joue. Nous n’enregistrons ni l’âge exact ni la date de naissance. L’appareil garde en mémoire si des mesures de protection sont nécessaires. Ce choix détermine la gestion des publicités et l’affichage des liens externes. Sur iPhone, il détermine aussi l’affichage des boutons d’achat et de restauration. Les protections s’appliquent aux moins de 18 ans et aux personnes qui choisissent « Ne pas répondre ». Tu peux changer de joueur dans « Options » sur la carte.</p>
+</section>
+<section>
+<h2>Échanger des cœurs entre amis</h2>
+<p>Cette fonction est facultative sur iPhone à partir de la version 1.0.4. Tu dois sélectionner la tranche des 18 ans ou plus et pouvoir utiliser les amis Game Center. Lorsque tu choisis « Accepter et ouvrir », le jeu envoie ton identifiant Game Center, ceux de 100 amis admissibles au maximum, des données de vérification comme la signature d’Apple et les détails de ta demande à un serveur dédié au jeu chez Cloudflare. Cela permet de consulter la liste et d’échanger des cœurs.</p>
+<p>S’il y a des amis admissibles, les données sont envoyées dès la consultation de la liste, avant même de choisir un destinataire. Si tu autorises l’accès à tes amis, les actions d’un ami peuvent entraîner l’envoi de ton identifiant au serveur ou l’arrivée d’un cœur même si tu n’ouvres jamais l’écran des cœurs.</p>
+<p>Le jeu n’envoie à ce serveur ni nom, ni pseudo, ni numéro de téléphone, ni adresse e-mail et ne lit pas les contacts de ton appareil. Les données des échanges ne servent ni à la publicité ni au suivi dans les apps ou sur les sites d’autres entreprises.</p>
+<p>Le serveur transforme les identifiants avec une clé secrète pour reconnaître les demandes d’une même personne. La base de données ne conserve ni les identifiants d’origine ni la liste d’amis. Une valeur dérivée de l’adresse IP sert à limiter les demandes répétées.</p>
+<p>Nous enregistrons qui envoie chaque cœur, à qui et quand. Les cœurs récupérés disparaissent de la liste. Les autres expirent 30 jours après leur envoi.</p>
+<p>Pour éviter les doubles crédits, nous gardons les références et quantités récupérées pendant 30 jours. Pour limiter les envois répétés, nous gardons l’expéditeur, le destinataire et l’heure pendant une heure. Les données servant à détecter les demandes ou vérifications en double sont généralement conservées 10 minutes. Les enregistrements expirés sont supprimés régulièrement.</p>
+<p>Reviens en arrière pour quitter cet écran. Si tu le rouvres pendant la même session, la liste se met à jour sans nouvelle demande d’accord. Pour retirer ton consentement, ferme complètement l’app et reviens en arrière sans accepter la fois suivante. Tu peux aussi désactiver le partage de ta liste d’amis dans les réglages de Game Center de l’iPhone.</p>
+<p>Même après la suppression de l’app, les données peuvent rester sur le serveur pendant les durées indiquées. La version 1.0.4 ne permet pas de les effacer directement dans le jeu. Pour y accéder ou demander leur suppression, utilise les coordonnées en bas de page. N’envoie jamais de mots de passe ni de codes de vérification.</p>
 </section>
 <section>
 <h2>Publicités et choix de confidentialité</h2>
