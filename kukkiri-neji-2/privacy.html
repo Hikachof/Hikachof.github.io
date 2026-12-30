@@ -27,14 +27,104 @@ section{padding:1.5rem 0;border-bottom:1px solid var(--rim)}
 .card{padding:1.45rem;margin:1.75rem 0 0;background:#fffefa;border:1px solid var(--rim);border-radius:1.45rem;box-shadow:0 .28rem #edcf9e}
 footer{padding-block:2.3rem;color:#695069;font-size:.9rem}
 time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
+
+.langbar{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;flex-wrap:wrap;max-width:47rem;margin:0 auto;padding:.9rem clamp(1.1rem,5vw,2.6rem) 0;color:var(--sea);font-size:.9rem}
+.langbar select{display:none;max-width:100%;min-height:2.75rem;font:inherit;font-weight:650;color:var(--sea);border:1px solid var(--rim);border-radius:.8rem;padding:.4rem .75rem;background:#fffefa}
+.langbar select:focus-visible{outline:3px solid #823675;outline-offset:4px}
+.js .langbar select{display:block}
+.js .copy{display:none}
+.js[lang="ja"] header[lang="ja"],.js[lang="ja"] footer[lang="ja"]{display:flex}
+.js[lang="ja"] article[lang="ja"]{display:block}
+.js[lang="en"] header[lang="en"],.js[lang="en"] footer[lang="en"]{display:flex}
+.js[lang="en"] article[lang="en"]{display:block}
+.js[lang="ko"] header[lang="ko"],.js[lang="ko"] footer[lang="ko"]{display:flex}
+.js[lang="ko"] article[lang="ko"]{display:block}
+.js[lang="zh-Hant"] header[lang="zh-Hant"],.js[lang="zh-Hant"] footer[lang="zh-Hant"]{display:flex}
+.js[lang="zh-Hant"] article[lang="zh-Hant"]{display:block}
+.js[lang="es"] header[lang="es"],.js[lang="es"] footer[lang="es"]{display:flex}
+.js[lang="es"] article[lang="es"]{display:block}
+.js[lang="pt-BR"] header[lang="pt-BR"],.js[lang="pt-BR"] footer[lang="pt-BR"]{display:flex}
+.js[lang="pt-BR"] article[lang="pt-BR"]{display:block}
+.js[lang="de"] header[lang="de"],.js[lang="de"] footer[lang="de"]{display:flex}
+.js[lang="de"] article[lang="de"]{display:block}
+.js[lang="fr"] header[lang="fr"],.js[lang="fr"] footer[lang="fr"]{display:flex}
+.js[lang="fr"] article[lang="fr"]{display:block}
+:root:not(.js):has(#ja:target) .copy:not([lang="ja"]){display:none}
+:root:not(.js):has(#en:target) .copy:not([lang="en"]){display:none}
+:root:not(.js):has(#ko:target) .copy:not([lang="ko"]){display:none}
+:root:not(.js):has(#zh-Hant:target) .copy:not([lang="zh-Hant"]){display:none}
+:root:not(.js):has(#es:target) .copy:not([lang="es"]){display:none}
+:root:not(.js):has(#pt-BR:target) .copy:not([lang="pt-BR"]){display:none}
+:root:not(.js):has(#de:target) .copy:not([lang="de"]){display:none}
+:root:not(.js):has(#fr:target) .copy:not([lang="fr"]){display:none}
 </style>
+<script>
+(() => {
+  const languages = ['ja','en','ko','zh-Hant','es','pt-BR','de','fr'];
+  const url = new URL(location.href);
+  const active = url.searchParams.get('lang');
+  const match = code => {
+    const key = String(code || '').replace(/_/g, '-').toLowerCase().split('-')[0];
+    return languages.find(lang => lang.toLowerCase().split('-')[0] === key);
+  };
+  const lang = match(active) || match(navigator.language) || 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.className = 'js';
+  document.addEventListener('DOMContentLoaded', () => {
+    const current = document.getElementById(lang);
+    document.title = current.dataset.title;
+    document.querySelector('meta[name="description"]').content = current.dataset.description;
+    const select = document.querySelector('select');
+    select.value = lang;
+    select.setAttribute('aria-label',current.dataset.label);
+    select.addEventListener('change', () => {
+      url.searchParams.set('lang',select.value);
+      url.hash = '';
+      location.assign(url.href);
+    });
+    window.addEventListener('pageshow', () => {select.value = lang;});
+  });
+})();
+</script>
 </head>
 <body id="top">
-<header>
+
+<header class="copy" id="ja" lang="ja" data-title="プライバシーポリシー｜くっきりネジ2 わくわくおもちゃ箱｜Hikachof" data-description="くっきりネジ2 わくわくおもちゃ箱で扱う情報、広告、iPhone版での購入と情報の確認や削除に関するご案内。" data-label="言語">
 <strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>くっきりネジ2<small>わくわくおもちゃ箱</small></span></strong>
-<nav aria-label="この作品のご案内"><a href="./">サポート</a><a href="privacy.html" aria-current="page">プライバシー</a></nav>
+<nav aria-label="この作品のご案内"><a href="index.html?lang=ja#ja">サポート</a><a href="privacy.html?lang=ja#ja" aria-current="page">プライバシー</a></nav>
 </header>
+<header class="copy" id="en" lang="en" data-title="Privacy policy | Peek-a-Bolt 2 Toy Box Surprise | Hikachof" data-description="Information handled by Peek-a-Bolt 2, advertising, iPhone purchases and how to request access to or deletion of your information." data-label="Language">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Toy Box Surprise</small></span></strong>
+<nav aria-label="Game information"><a href="index.html?lang=en#en">Support</a><a href="privacy.html?lang=en#en" aria-current="page">Privacy</a></nav>
+</header>
+<header class="copy" id="ko" lang="ko" data-title="개인정보 처리방침 | Peek-a-Bolt 2 두근두근 장난감 상자 | Hikachof" data-description="Peek-a-Bolt 2에서 처리하는 정보와 광고, iPhone에서의 구입 및 정보 열람·삭제 요청 방법을 안내합니다." data-label="언어">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>두근두근 장난감 상자</small></span></strong>
+<nav aria-label="게임 안내"><a href="index.html?lang=ko#ko">고객 지원</a><a href="privacy.html?lang=ko#ko" aria-current="page">개인정보</a></nav>
+</header>
+<header class="copy" id="zh-Hant" lang="zh-Hant" data-title="隱私權政策 | Peek-a-Bolt 2 歡樂玩具箱 | Hikachof" data-description="瞭解 Peek-a-Bolt 2 處理的資訊、廣告、iPhone 版購買項目，以及如何申請查閱或刪除資訊。" data-label="語言">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>歡樂玩具箱</small></span></strong>
+<nav aria-label="遊戲資訊"><a href="index.html?lang=zh-Hant#zh-Hant">支援</a><a href="privacy.html?lang=zh-Hant#zh-Hant" aria-current="page">隱私權</a></nav>
+</header>
+<header class="copy" id="es" lang="es" data-title="Política de privacidad | Peek-a-Bolt 2 Caja de juguetes | Hikachof" data-description="Información que trata Peek-a-Bolt 2, anuncios, compras en iPhone y cómo solicitar el acceso a tus datos o su eliminación." data-label="Idioma">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Caja de juguetes</small></span></strong>
+<nav aria-label="Información del juego"><a href="index.html?lang=es#es">Ayuda</a><a href="privacy.html?lang=es#es" aria-current="page">Privacidad</a></nav>
+</header>
+<header class="copy" id="pt-BR" lang="pt-BR" data-title="Política de privacidade | Peek-a-Bolt 2 Brinquedos | Hikachof" data-description="Informações tratadas pelo Peek-a-Bolt 2, anúncios, compras no iPhone e como solicitar acesso aos seus dados ou a exclusão deles." data-label="Idioma">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Brinquedos</small></span></strong>
+<nav aria-label="Informações do jogo"><a href="index.html?lang=pt-BR#pt-BR">Suporte</a><a href="privacy.html?lang=pt-BR#pt-BR" aria-current="page">Privacidade</a></nav>
+</header>
+<header class="copy" id="de" lang="de" data-title="Datenschutzerklärung | Peek-a-Bolt 2 Spielzeugkiste | Hikachof" data-description="Informationen zu den in Peek-a-Bolt 2 verarbeiteten Daten, zu Werbung, Käufen auf dem iPhone sowie Anfragen zur Auskunft und Löschung." data-label="Sprache">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Spielzeugkiste</small></span></strong>
+<nav aria-label="Spielinformationen"><a href="index.html?lang=de#de">Hilfe</a><a href="privacy.html?lang=de#de" aria-current="page">Datenschutz</a></nav>
+</header>
+<header class="copy" id="fr" lang="fr" data-title="Politique de confidentialité | Peek-a-Bolt 2 Coffre à jouets | Hikachof" data-description="Données traitées dans Peek-a-Bolt 2, publicités, achats sur iPhone et demandes d’accès aux données ou de suppression." data-label="Langue">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Coffre à jouets</small></span></strong>
+<nav aria-label="Informations sur le jeu"><a href="index.html?lang=fr#fr">Aide</a><a href="privacy.html?lang=fr#fr" aria-current="page">Confidentialité</a></nav>
+</header>
+<div class="langbar"><select aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="es" lang="es">Español</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option></select>
+<noscript><a href="#ja" lang="ja">日本語</a> · <a href="#en" lang="en">English</a> · <a href="#ko" lang="ko">한국어</a> · <a href="#zh-Hant" lang="zh-Hant">繁體中文</a> · <a href="#es" lang="es">Español</a> · <a href="#pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="#de" lang="de">Deutsch</a> · <a href="#fr" lang="fr">Français</a></noscript></div>
 <main>
+<article lang="ja" class="copy">
 <h1>プライバシーポリシー</h1>
 <p class="lead">Hikachof は、スマートフォン向けゲーム『くっきりネジ2 わくわくおもちゃ箱』で扱う情報と、その利用目的を以下のとおりお知らせします。</p>
 <time datetime="2026-12-23">制定日　2026年12月23日</time>
@@ -73,9 +163,311 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <h2>情報の確認・削除のご相談</h2>
 <p>Hikachof　<a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２の個人情報について">hikachofaw@gmail.com</a></p>
 <p>内容を変更したときは、このページに掲載します。</p>
-<p><a href="./">ゲームのサポートへ</a></p>
+<p><a href="index.html?lang=ja#ja">ゲームのサポートへ</a></p>
 </section>
+</article>
+<article lang="en" class="copy">
+<h1>Privacy policy</h1>
+<p class="lead">This policy explains what information Hikachof handles in the mobile game Peek-a-Bolt 2 Toy Box Surprise and why.</p>
+<time datetime="2026-12-23">Effective December 23, 2026</time>
+<section>
+<h2>Game data and age settings</h2>
+<p>You don’t need a separate game account. Level progress, coins, lives and preferences such as sound settings are stored on your device. We don’t send this game data to the developer’s servers. To erase it, clear the app’s data or delete the app.</p>
+<p>On iPhone (version 1.0.3 and later), if you join the leaderboard, the game sends the highest level you’ve cleared to Apple’s Game Center. Other players can see your Game Center display name and score. Apple retains them even if you delete the app. If you allow access to your friends list, the leaderboard shows your friends’ display names and scores.</p>
+<p>When you first play, choose the player’s age group. We don’t save an exact age or date of birth. The device stores whether protective settings are needed. This determines how we handle ads and whether external links appear. On iPhone it also controls whether purchase and restore buttons appear. Protective settings apply to players under 18 and anyone who selects “Prefer not to say”. You can change players in “Settings” on the map.</p>
+</section>
+<section>
+<h2>Ads and privacy choices</h2>
+<p>We use Google AdMob to offer the game for free. After you select an age group and, on iPhone, after we also check purchase status, Google and ad providers may collect and share your IP address and approximate location inferred from it, device and app identifiers, usage data such as ad views, taps and video playback, and crash and performance diagnostics. They use this information to deliver and measure ads, prevent fraud and investigate problems.</p>
+<p>We don’t request interest-based ads. With protective settings enabled, we apply child-directed restrictions and stop ads if we can’t confirm those protections are in place. On iPhone, once we verify a “No Ads” purchase, we stop loading and showing ads.</p>
+<p>On iPhone, only players who select 18 or older are asked once for tracking permission before ads load. Only with permission may the device’s advertising identifier be combined with information from other companies’ apps and websites to show ads and measure their effectiveness. All levels remain free if you decline. You can change your choice at any time in iPhone Settings. We don’t ask players under 18 or those who choose “Prefer not to say”, and we don’t use this identifier for them.</p>
+<p>We use Google’s User Messaging Platform to check consent. When you respond on the consent screen, we store a flag on the device indicating that the current player has responded. Selecting “Change player” clears the flag so the previous player’s response won’t count as the next player’s consent.</p>
+<p>In the game, open “Privacy” and select “Ads and contact”. If “Ad privacy settings” appears, you can change your choices there.</p>
+<p>See <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from partner apps</a> and <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a>.</p>
+</section>
+<section>
+<h2>Update notices</h2>
+<p>At startup and at other times, the game checks the store for updates. On Android, Google Play sends device information, the app version and a list of installed app components to Google. Transmission is encrypted. Google uses this information to check whether an update is available and how large it is. On iPhone, the game reads public App Store information. The developer doesn’t receive this data.</p>
+</section>
+<section>
+<h2>Purchases and restoration on iPhone</h2>
+<p>The Android version has no in-app purchases and handles no purchase information.</p>
+<p>On iPhone, the App Store processes payment for “No Ads”. The game checks purchase, restoration and refund status and transaction details through the store to apply the benefits. If approval is pending, the device stores the time the request became pending to prevent repeat requests.</p>
+<p>Apple may process transaction and diagnostic data to verify purchases, prevent fraud and investigate issues. The developer doesn’t receive card numbers or store passwords. Apple continues to manage store transaction records after you delete the app.</p>
+<p>See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a> and <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a>.</p>
+</section>
+<section>
+<h2>External sites and contact</h2>
+<p>External sites open in your browser. Others can see your posts on the message board. Don’t post personal information. Each external service’s terms apply when you use it.</p>
+<p>We use the contact details and messages you email us to respond to inquiries and investigate bugs. We delete them once they’re no longer needed to handle your request, unless the law requires us to keep them. For information about retention periods and deletion procedures for other services, check each provider’s policy.</p>
+</section>
+<section class="card">
+<h2>Request access to or deletion of your information</h2>
+<p>Hikachof <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２の個人情報について">hikachofaw@gmail.com</a></p>
+<p>We’ll post any changes on this page.</p>
+<p><a href="index.html?lang=en#en">Go to game support</a></p>
+</section>
+</article>
+<article lang="ko" class="copy">
+<h1>개인정보 처리방침</h1>
+<p class="lead">Hikachof는 모바일 게임 『Peek-a-Bolt 2 두근두근 장난감 상자』에서 처리하는 정보와 이용 목적을 다음과 같이 안내합니다.</p>
+<time datetime="2026-12-23">제정일 2026년 12월 23일</time>
+<section>
+<h2>게임 기록 및 연령 설정</h2>
+<p>별도의 게임 계정을 만들 필요가 없습니다. 스테이지 진행 상황, 코인, 라이프, 소리 등의 설정은 기기에 저장합니다. 이러한 플레이 기록은 개발자의 서버로 보내지 않습니다. 기기에서 앱 데이터를 지우거나 앱을 삭제하면 기기에 저장된 기록을 지울 수 있습니다.</p>
+<p>iPhone 버전(1.0.3 이상)에서 순위표에 참여하면 클리어한 가장 높은 스테이지 번호를 Apple의 Game Center로 보냅니다. 다른 플레이어에게도 Game Center 표시 이름과 기록이 보이며, 앱을 삭제한 후에도 Apple에 남습니다. 친구 목록 접근을 허용하면 친구의 표시 이름과 기록을 순위표에 표시합니다.</p>
+<p>처음에 플레이어의 연령대를 선택합니다. 정확한 나이나 생년월일은 저장하지 않습니다. 보호 설정이 필요한지 여부를 기기에 저장해 광고 처리 방식과 외부 링크 표시 여부를 정합니다. iPhone에서는 구입 및 복원 버튼을 표시할지도 정합니다. 만 18세 미만이거나 ‘답하지 않음’을 선택한 분에게는 보호 설정을 적용합니다. 지도의 ‘설정’에서 플레이어를 바꿀 수 있습니다.</p>
+</section>
+<section>
+<h2>광고 및 개인정보 보호 선택</h2>
+<p>게임을 무료로 제공하기 위해 Google AdMob을 사용합니다. 연령대 설정 후(iPhone에서는 구입 상태까지 확인한 후) Google과 광고 제공업체는 광고 게재 및 효과 측정, 부정행위 방지, 장애 조사를 위해 다음 정보를 수집하고 공유할 수 있습니다. 여기에는 IP 주소와 이를 바탕으로 추정한 대략적인 지역, 기기 및 앱 식별자, 광고 노출·탭·동영상 재생 등의 이용 정보, 비정상 종료 및 작동에 관한 진단 정보가 포함됩니다.</p>
+<p>관심사 기반 광고를 요청하지 않습니다. 보호 설정에서는 아동용 제한을 적용하며 보호 조치가 적용되었는지 확인할 수 없으면 광고를 중단합니다. iPhone에서 ‘광고 제거’ 구입을 확인하면 광고 로드와 표시를 중단합니다.</p>
+<p>iPhone에서는 만 18세 이상을 선택한 분에게만 광고를 불러오기 전에 한 번 추적 허용 여부를 묻습니다. 허용한 경우에만 광고 표시와 효과 측정을 위해 기기의 광고 식별자를 다른 회사의 앱 및 웹사이트 정보와 결합해 사용할 수 있습니다. 허용하지 않아도 모든 스테이지를 무료로 플레이할 수 있습니다. iPhone의 ‘설정’에서 언제든지 선택을 변경할 수 있습니다. 만 18세 미만이거나 ‘답하지 않음’을 선택한 분에게는 묻지 않으며 이 식별자를 사용하지 않습니다.</p>
+<p>동의 여부를 확인하기 위해 Google의 User Messaging Platform을 이용합니다. 동의 화면에서 응답하면 현재 플레이어가 응답했음을 나타내는 표시를 기기에 저장합니다. ‘플레이어 바꾸기’를 선택하면 이전 플레이어의 응답을 다음 플레이어의 동의로 사용하지 않도록 이 표시를 지웁니다.</p>
+<p>게임의 ‘개인정보’에서 ‘광고 및 문의’를 열어 주세요. ‘광고 개인정보 설정’이 표시되는 경우 여기에서 광고 관련 선택을 변경할 수 있습니다.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google이 파트너 앱에서 얻는 정보</a>와 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>을 참조하세요.</p>
+</section>
+<section>
+<h2>업데이트 알림</h2>
+<p>게임을 시작할 때 등에 새 버전이 있는지 스토어에 확인합니다. Android에서는 Google Play를 통해 기기 정보, 앱 버전, 설치된 앱 구성요소 목록을 Google에 전송합니다. 통신은 암호화되며 전송된 정보는 업데이트 유무와 용량 확인에 사용됩니다. iPhone에서는 App Store의 공개 정보를 불러옵니다. 개발자는 이러한 정보를 받지 않습니다.</p>
+</section>
+<section>
+<h2>iPhone의 구입 및 복원</h2>
+<p>Android 버전에는 앱 내 구입이 없으며 구입 정보를 처리하지 않습니다.</p>
+<p>iPhone에서 ‘광고 제거’ 결제는 App Store를 통해 이루어집니다. 게임은 스토어를 통해 구입·복원·환불 상태와 거래 정보를 확인하고 혜택을 적용합니다. 승인을 기다리는 동안 같은 요청을 반복하지 않도록 승인 대기가 시작된 시각을 기기에 저장합니다.</p>
+<p>Apple은 구입 확인, 부정행위 방지, 작동 문제 조사에 필요한 거래 정보와 진단 정보를 처리할 수 있습니다. 개발자는 카드 번호나 스토어 비밀번호를 받지 않습니다. 앱을 삭제해도 스토어 거래 기록은 Apple에서 관리합니다.</p>
+<p><a href="https://www.apple.com/kr/legal/privacy/">Apple 개인정보 처리방침</a>과 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>을 참조하세요.</p>
+</section>
+<section>
+<h2>외부 사이트 및 문의</h2>
+<p>외부 사이트는 브라우저로 엽니다. 게시판에 올린 글은 다른 사람도 볼 수 있으므로 개인정보를 적지 마세요. 외부 서비스를 이용할 때는 해당 서비스의 규정이 적용됩니다.</p>
+<p>이메일로 받은 연락처와 문의 내용은 문의 답변과 오류 조사에 사용합니다. 처리에 필요한 기간이 지나면 법령상 보관 의무가 있는 경우를 제외하고 삭제합니다. 외부 서비스의 정보 보관 기간과 삭제 절차는 각 제공업체의 정책을 확인하세요.</p>
+</section>
+<section class="card">
+<h2>개인정보 열람 및 삭제 문의</h2>
+<p>Hikachof <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２の個人情報について">hikachofaw@gmail.com</a></p>
+<p>변경 사항은 이 페이지에 게시합니다.</p>
+<p><a href="index.html?lang=ko#ko">게임 고객 지원으로 이동</a></p>
+</section>
+</article>
+<article lang="zh-Hant" class="copy">
+<h1>隱私權政策</h1>
+<p class="lead">以下說明 Hikachof 在手機遊戲《Peek-a-Bolt 2 歡樂玩具箱》中處理哪些資訊，以及使用這些資訊的目的。</p>
+<time datetime="2026-12-23">制定日期　2026 年 12 月 23 日</time>
+<section>
+<h2>遊戲紀錄與年齡設定</h2>
+<p>不需要另行註冊遊戲帳號。關卡進度、金幣、愛心、音效等設定都儲存在裝置上。我們不會將這些遊戲紀錄傳送到開發者的伺服器。清除裝置上的 App 資料或刪除 App 即可清除本機紀錄。</p>
+<p>在 iPhone 版（1.0.3 或以上版本）參加排行榜時，遊戲會將您通過的最高關卡傳送至 Apple 的 Game Center。其他玩家也能看到您在 Game Center 的顯示名稱和成績。即使刪除 App，Apple 仍會保留這些資訊。如果您允許存取好友名單，排行榜會顯示好友的顯示名稱和成績。</p>
+<p>首次遊玩時，請選擇玩家的年齡層。我們不會儲存確切年齡或出生日期。裝置會儲存是否需要啟用保護設定，以決定廣告的處理方式和是否顯示外部連結。iPhone 版也會據此決定是否顯示購買及恢復購買的按鈕。未滿 18 歲或選擇「不回答」的玩家均適用保護設定。您可以在地圖的「設定」中更換玩家。</p>
+</section>
+<section>
+<h2>廣告與隱私權選項</h2>
+<p>我們使用 Google AdMob 來免費提供遊戲。設定年齡層後（iPhone 版還會先確認購買狀態），Google 和廣告供應商可能會為了放送廣告、衡量成效、防範詐欺和調查故障而收集及分享以下資訊。這些資訊包括 IP 位址和據此推估的大致地區、裝置和 App 識別碼、廣告顯示、點按及影片播放等使用資訊，以及當機和效能等診斷資訊。</p>
+<p>我們不會要求放送依興趣投放的廣告。啟用保護設定時，我們會套用兒童適用的限制。若無法確認保護措施已生效，就會停止廣告。在 iPhone 版確認已購買「免廣告」後，就會停止載入及顯示廣告。</p>
+<p>iPhone 版只會在載入廣告前，向選擇年滿 18 歲的玩家詢問一次是否允許追蹤。只有在您允許的情況下，裝置的廣告識別碼才可能與其他公司的 App 和網站資訊結合，用於顯示廣告及衡量成效。即使不允許，仍可免費遊玩所有關卡。您可以隨時在 iPhone 的「設定」中變更選擇。若玩家未滿 18 歲或選擇「不回答」，我們不會詢問，也不會使用這個識別碼。</p>
+<p>我們使用 Google 的 User Messaging Platform 確認同意狀態。您在同意畫面回答後，裝置會儲存一個標記，表示目前玩家已回答。選擇「更換玩家」時會清除標記，避免將上一位玩家的回答視為下一位玩家的同意。</p>
+<p>請在遊戲內從「隱私權」開啟「廣告與聯絡方式」。如果畫面顯示「廣告隱私設定」，您就能從該處變更廣告相關選項。</p>
+<p>請參閱 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 從合作夥伴 App 取得的資訊</a>及 <a href="https://policies.google.com/privacy?hl=zh-TW">Google 隱私權政策</a>。</p>
+</section>
+<section>
+<h2>新版本通知</h2>
+<p>遊戲會在啟動時等時機向商店查詢是否有新版本。Android 版透過 Google Play 將裝置資訊、App 版本和已安裝的 App 元件清單傳送給 Google。傳輸過程會加密，資訊用於確認是否有更新及更新檔大小。iPhone 版會讀取 App Store 的公開資訊。開發者不會收到這些資訊。</p>
+</section>
+<section>
+<h2>iPhone 版的購買與恢復購買</h2>
+<p>Android 版沒有 App 內購買項目，不會處理購買資訊。</p>
+<p>iPhone 版的「免廣告」透過 App Store 付款。遊戲會透過商店查詢購買、恢復購買和退款狀態及交易資訊，以提供相應權益。為避免在等待核准期間重複提出相同要求，裝置會儲存開始等待核准的時間。</p>
+<p>Apple 可能會處理確認購買、防範詐欺及調查運作問題所需的交易資訊和診斷資訊。開發者不會取得卡號或商店密碼。即使您刪除 App，商店的交易紀錄仍由 Apple 管理。</p>
+<p>請參閱 <a href="https://www.apple.com/tw/legal/privacy/">Apple 隱私權政策</a>及 <a href="https://policies.google.com/privacy?hl=zh-TW">Google 隱私權政策</a>。</p>
+</section>
+<section>
+<h2>外部網站與聯絡方式</h2>
+<p>外部網站會在瀏覽器中開啟。其他人也能看到您在留言板上發表的內容。請勿張貼個人資訊。使用外部服務時，適用各項服務的規定。</p>
+<p>您透過電子郵件提供的聯絡資訊和問題內容，將用於回覆詢問及調查程式錯誤。處理所需的期間結束後，除非法律要求保存，否則我們會刪除這些資訊。外部服務的資訊保存期限和刪除程序，請參閱各供應商的政策。</p>
+</section>
+<section class="card">
+<h2>申請查閱或刪除資訊</h2>
+<p>Hikachof <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２の個人情報について">hikachofaw@gmail.com</a></p>
+<p>如有變更，我們會在此頁面公布。</p>
+<p><a href="index.html?lang=zh-Hant#zh-Hant">前往遊戲支援</a></p>
+</section>
+</article>
+<article lang="es" class="copy">
+<h1>Política de privacidad</h1>
+<p class="lead">Hikachof explica a continuación qué información trata en el juego para móviles Peek-a-Bolt 2 Caja de juguetes y con qué fines.</p>
+<time datetime="2026-12-23">Fecha de entrada en vigor  ·  23 de diciembre de 2026</time>
+<section>
+<h2>Datos de la partida y ajustes de edad</h2>
+<p>No necesitas crear una cuenta específica para el juego. El progreso en los niveles, las monedas, las vidas y preferencias como los ajustes de sonido se guardan en el dispositivo. Estos datos de la partida no se envían a los servidores del desarrollador. Puedes borrarlos si eliminas los datos de la app o desinstalas la app.</p>
+<p>En iPhone (a partir de la versión 1.0.3), si participas en la clasificación, el juego envía a Game Center de Apple el nivel más alto que hayas superado. Otros jugadores pueden ver tu nombre de Game Center y tu puntuación. Apple los conserva aunque elimines la app. Si das acceso a tu lista de amigos, sus nombres y puntuaciones aparecerán en la clasificación.</p>
+<p>Al empezar, selecciona la franja de edad del jugador. No guardamos la edad exacta ni la fecha de nacimiento. El dispositivo guarda si se necesitan medidas de protección. Esto determina cómo se gestionan los anuncios y si se muestran los enlaces externos. En iPhone también determina si aparecen los botones de compra y restauración. Aplicamos estas medidas a los menores de 18 años y a quienes elijan «Prefiero no decirlo». Puedes cambiar de jugador en «Ajustes» desde el mapa.</p>
+</section>
+<section>
+<h2>Anuncios y opciones de privacidad</h2>
+<p>Usamos Google AdMob para ofrecer el juego gratis. Tras seleccionar la edad y, en iPhone, comprobar también el estado de la compra, Google y los proveedores de anuncios pueden recoger y compartir tu dirección IP y la ubicación aproximada deducida de ella, identificadores del dispositivo y de la app, datos de uso como impresiones de anuncios, pulsaciones y reproducciones de vídeos, así como datos de diagnóstico sobre cierres inesperados y rendimiento. Esta información sirve para mostrar anuncios, medir su eficacia, prevenir el fraude e investigar fallos.</p>
+<p>No solicitamos anuncios basados en intereses. Cuando las medidas de protección están activas, aplicamos restricciones para niños y detenemos los anuncios si no podemos confirmar la protección. En iPhone dejamos de cargar y mostrar anuncios cuando se verifica la compra de «Sin anuncios».</p>
+<p>En iPhone solo se pide permiso para el rastreo una vez, antes de cargar anuncios, a quienes elijan 18 años o más. Solo con permiso podrá combinarse el identificador publicitario del dispositivo con información de apps y sitios web de otras empresas para mostrar anuncios y medir su eficacia. Si no das permiso, todos los niveles siguen siendo gratuitos. Puedes cambiar de opinión en cualquier momento en los ajustes del iPhone. No pedimos permiso a los menores de 18 años ni a quienes elijan «Prefiero no decirlo», y no usamos este identificador en esos casos.</p>
+<p>Usamos User Messaging Platform de Google para comprobar el consentimiento. Cuando respondes en la pantalla de consentimiento, guardamos en el dispositivo una marca que indica que el jugador actual ha respondido. Al seleccionar «Cambiar de jugador», la marca se borra para que la respuesta anterior no se considere el consentimiento del siguiente jugador.</p>
+<p>En el juego, abre «Privacidad» y selecciona «Anuncios y contacto». Si aparece «Privacidad de los anuncios», puedes cambiar allí tus opciones.</p>
+<p>Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=es">qué información obtiene Google de las apps asociadas</a> y la <a href="https://policies.google.com/privacy?hl=es">política de privacidad de Google</a>.</p>
+</section>
+<section>
+<h2>Avisos de actualización</h2>
+<p>Al iniciarse y en otros momentos, el juego consulta la tienda para comprobar si hay una versión nueva. En Android, Google Play envía a Google información del dispositivo, la versión de la app y una lista de los componentes instalados de la app. La transmisión está cifrada y los datos se utilizan para comprobar si hay una actualización y cuánto ocupa. En iPhone, el juego consulta información pública del App Store. El desarrollador no recibe estos datos.</p>
+</section>
+<section>
+<h2>Compras y restauración en iPhone</h2>
+<p>La versión para Android no ofrece compras dentro de la app ni trata información de compra.</p>
+<p>En iPhone, el App Store procesa el pago de «Sin anuncios». El juego consulta en la tienda el estado de las compras, las restauraciones y los reembolsos, así como la información de las transacciones, para aplicar los beneficios. Si una solicitud queda pendiente de aprobación, se guarda en el dispositivo la hora en que pasó a ese estado para evitar que se repita la operación durante la espera.</p>
+<p>Apple puede tratar datos de las transacciones y de diagnóstico para verificar compras, prevenir el fraude e investigar problemas de funcionamiento. El desarrollador no obtiene números de tarjeta ni contraseñas de la tienda. Apple sigue gestionando los registros de las transacciones de la tienda aunque elimines la app.</p>
+<p>Consulta la <a href="https://www.apple.com/es/legal/privacy/">política de privacidad de Apple</a> y la <a href="https://policies.google.com/privacy?hl=es">política de privacidad de Google</a>.</p>
+</section>
+<section>
+<h2>Sitios externos y contacto</h2>
+<p>Los sitios externos se abren en el navegador. Otras personas pueden ver lo que publiques en el foro. No publiques datos personales. Cuando utilices un servicio externo, se aplicarán sus propias condiciones.</p>
+<p>Utilizamos los datos de contacto y las consultas que recibimos por correo electrónico para responder e investigar errores. Los eliminamos cuando dejan de ser necesarios para atender la consulta, salvo que la ley exija conservarlos. Para conocer los plazos de conservación y los procedimientos de eliminación de datos de servicios externos, consulta la política de cada proveedor.</p>
+</section>
+<section class="card">
+<h2>Solicitudes de acceso a tus datos o de eliminación</h2>
+<p>Hikachof <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２の個人情報について">hikachofaw@gmail.com</a></p>
+<p>Publicaremos cualquier cambio en esta página.</p>
+<p><a href="index.html?lang=es#es">Ir a la ayuda del juego</a></p>
+</section>
+</article>
+<article lang="pt-BR" class="copy">
+<h1>Política de privacidade</h1>
+<p class="lead">A Hikachof explica a seguir quais informações trata no jogo para celular Peek-a-Bolt 2 Brinquedos e para que as utiliza.</p>
+<time datetime="2026-12-23">Vigente desde 23 de dezembro de 2026</time>
+<section>
+<h2>Dados do jogo e configuração de idade</h2>
+<p>Não é necessário criar uma conta própria para o jogo. O progresso nas fases, as moedas, as vidas e preferências como os ajustes de som ficam no aparelho. Não enviamos esses dados de jogo aos servidores do desenvolvedor. Para apagá-los, limpe os dados do app no aparelho ou apague o app.</p>
+<p>No iPhone (a partir da versão 1.0.3), se você participar do ranking, o jogo enviará ao Game Center da Apple o número da fase mais avançada que você concluiu. Outros jogadores podem ver seu nome de exibição no Game Center e sua pontuação. A Apple mantém essas informações mesmo se você apagar o app. Se permitir o acesso à sua lista de amigos, o ranking mostrará os nomes de exibição e as pontuações deles.</p>
+<p>Ao começar, escolha a faixa etária de quem vai jogar. Não salvamos a idade exata nem a data de nascimento. Salvamos no aparelho se é necessário ativar medidas de proteção. Isso define o tratamento dos anúncios e a exibição de links externos. No iPhone, também controla a exibição dos botões de compra e restauração. As medidas de proteção valem para menores de 18 anos e para quem escolhe “Prefiro não dizer”. Você pode trocar de jogador em “Opções” no mapa.</p>
+</section>
+<section>
+<h2>Anúncios e escolhas de privacidade</h2>
+<p>Usamos o Google AdMob para oferecer o jogo gratuitamente. Após a escolha da faixa etária e, no iPhone, a verificação da compra, o Google e os provedores de anúncios podem coletar e compartilhar seu endereço IP e a localização aproximada deduzida dele, identificadores do dispositivo e do app, dados de uso como exibições e toques em anúncios e reproduções de vídeos, além de diagnósticos de falhas e desempenho. Essas informações servem para veicular anúncios, medir a eficácia deles, prevenir fraudes e investigar problemas.</p>
+<p>Não solicitamos anúncios com base em interesses. Com as medidas de proteção ativas, aplicamos restrições voltadas a crianças e interrompemos os anúncios se não pudermos confirmar a proteção. No iPhone, ao confirmar a compra de “Sem anúncios”, deixamos de carregar e exibir anúncios.</p>
+<p>No iPhone, solicitamos permissão para rastreamento uma única vez, antes de carregar os anúncios, apenas a quem escolhe 18 anos ou mais. Somente com permissão o identificador de publicidade do dispositivo poderá ser combinado com dados de apps e sites de outras empresas para exibir anúncios e medir a eficácia deles. Se você não permitir, todas as fases continuarão gratuitas. É possível alterar a escolha a qualquer momento nos Ajustes do iPhone. Não fazemos essa pergunta nem usamos o identificador para menores de 18 anos ou para quem escolhe “Prefiro não dizer”.</p>
+<p>Usamos a User Messaging Platform do Google para verificar o consentimento. Quando você responde na tela de consentimento, salvamos no aparelho uma indicação de que o jogador atual respondeu. Ao selecionar “Trocar de jogador”, essa indicação é apagada para que a resposta anterior não seja usada como consentimento do próximo jogador.</p>
+<p>No jogo, abra “Privacidade” e selecione “Anúncios e contato”. Se a opção “Privacidade dos anúncios” aparecer, você poderá alterar suas escolhas ali.</p>
+<p>Consulte <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">quais dados o Google obtém de apps parceiros</a> e a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</p>
+</section>
+<section>
+<h2>Avisos de atualização</h2>
+<p>Ao iniciar e em outros momentos, o jogo consulta a loja para saber se há uma nova versão. No Android, o Google Play envia ao Google informações do aparelho, a versão do app e uma lista dos componentes instalados do app. A transmissão é criptografada e os dados são usados para verificar a disponibilidade e o tamanho da atualização. No iPhone, o jogo consulta informações públicas da App Store. O desenvolvedor não recebe esses dados.</p>
+</section>
+<section>
+<h2>Compras e restauração no iPhone</h2>
+<p>A versão para Android não oferece compras no app nem trata dados de compras.</p>
+<p>No iPhone, a App Store processa o pagamento de “Sem anúncios”. O jogo consulta na loja o status de compras, restaurações e reembolsos, além dos dados das transações, para aplicar os benefícios. Se houver uma solicitação pendente de aprovação, salvamos no aparelho a hora em que ela passou a esse estado para evitar a repetição da operação durante a espera.</p>
+<p>A Apple pode tratar informações de transações e diagnósticos para verificar compras, prevenir fraudes e investigar problemas de funcionamento. O desenvolvedor não recebe números de cartão nem senhas da loja. A Apple continua gerenciando os registros de transações da loja mesmo que você apague o app.</p>
+<p>Consulte a <a href="https://www.apple.com/br/legal/privacy/">Política de Privacidade da Apple</a> e a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</p>
+</section>
+<section>
+<h2>Sites externos e contato</h2>
+<p>Os sites externos abrem no navegador. Outras pessoas podem ver o que você publica no fórum. Não publique informações pessoais. Ao usar serviços externos, aplicam-se as regras de cada serviço.</p>
+<p>Usamos os dados de contato e as mensagens recebidas por e-mail para responder a dúvidas e investigar falhas. Apagamos essas informações assim que deixam de ser necessárias para o atendimento, a menos que a lei exija que sejam mantidas. Consulte a política de cada provedor externo para saber por quanto tempo os dados são mantidos e como solicitar a exclusão.</p>
+</section>
+<section class="card">
+<h2>Solicitações de acesso ou exclusão de dados</h2>
+<p>Hikachof <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２の個人情報について">hikachofaw@gmail.com</a></p>
+<p>Publicaremos todas as alterações nesta página.</p>
+<p><a href="index.html?lang=pt-BR#pt-BR">Ir para o suporte do jogo</a></p>
+</section>
+</article>
+<article lang="de" class="copy">
+<h1>Datenschutzerklärung</h1>
+<p class="lead">Hier erklärt Hikachof, welche Daten im Mobilspiel Peek-a-Bolt 2 Spielzeugkiste verarbeitet werden und zu welchem Zweck.</p>
+<time datetime="2026-12-23">Gültig ab dem 23. Dezember 2026</time>
+<section>
+<h2>Spielstand und Alterseinstellung</h2>
+<p>Ein eigenes Spielkonto ist nicht nötig. Levelfortschritt, Münzen, Leben und Einstellungen wie der Ton werden auf deinem Gerät gespeichert. Diese Spieldaten werden nicht an die Server des Entwicklers gesendet. Du kannst sie auf deinem Gerät entfernen, indem du die App-Daten löschst oder die App deinstallierst.</p>
+<p>Wenn du auf dem iPhone (ab Version 1.0.3) an der Rangliste teilnimmst, übermittelt das Spiel das höchste abgeschlossene Level an Apples Game Center. Andere Spieler können deinen Game-Center-Anzeigenamen und dein Ergebnis sehen. Apple speichert beides auch dann, wenn du die App löschst. Erlaubst du den Zugriff auf deine Freundesliste, erscheinen die Anzeigenamen und Ergebnisse deiner Freunde in der Rangliste.</p>
+<p>Zu Beginn wählst du die Altersgruppe der spielenden Person. Das genaue Alter und das Geburtsdatum werden nicht gespeichert. Auf dem Gerät wird gespeichert, ob Schutzeinstellungen erforderlich sind. Davon hängen der Umgang mit Werbung und die Anzeige externer Links ab. Auf dem iPhone steuert dies auch die Anzeige der Schaltflächen zum Kaufen und Wiederherstellen. Für Personen unter 18 Jahren und alle, die „Keine Angabe“ wählen, gelten die Schutzeinstellungen. Unter „Optionen“ auf der Karte kannst du die spielende Person wechseln.</p>
+</section>
+<section>
+<h2>Werbung und Datenschutzeinstellungen</h2>
+<p>Damit wir das Spiel kostenlos anbieten können, nutzen wir Google AdMob. Nach Auswahl der Altersgruppe und auf dem iPhone zusätzlich nach Prüfung des Kaufstatus können Google und Werbeanbieter Daten erfassen und weitergeben. Dazu zählen die IP-Adresse und der daraus abgeleitete ungefähre Standort, Geräte- und App-Kennungen, Nutzungsdaten wie Werbeeinblendungen, Berührungen von Anzeigen und Videowiedergaben sowie Diagnosedaten zu Abstürzen und Leistung. Die Daten dienen der Auslieferung von Werbung, der Messung ihrer Wirksamkeit, der Betrugsprävention und der Untersuchung von Störungen.</p>
+<p>Wir fordern keine interessenbezogene Werbung an. Bei aktiviertem Schutz wenden wir die Einschränkungen für Kinder an und stoppen die Werbung, wenn wir den Schutz nicht bestätigen können. Auf dem iPhone werden nach Bestätigung des Kaufs „Ohne Werbung“ keine Anzeigen mehr geladen oder eingeblendet.</p>
+<p>Auf dem iPhone bitten wir nur Personen, die ein Alter ab 18 Jahren angeben, vor dem Laden der Werbung einmal um Erlaubnis zum Tracking. Nur mit Erlaubnis kann die Werbekennung des Geräts mit Informationen aus Apps und Websites anderer Unternehmen verknüpft werden, um Werbung anzuzeigen und ihre Wirksamkeit zu messen. Auch ohne Erlaubnis bleiben alle Level kostenlos. Deine Entscheidung kannst du jederzeit in den iPhone-Einstellungen ändern. Personen unter 18 Jahren und Personen, die „Keine Angabe“ wählen, werden nicht gefragt. Bei ihnen verwenden wir diese Kennung nicht.</p>
+<p>Zur Prüfung der Einwilligung verwenden wir Googles User Messaging Platform. Sobald du auf dem Einwilligungsbildschirm antwortest, vermerken wir auf dem Gerät, dass die aktuell spielende Person geantwortet hat. Bei „Spieler wechseln“ wird dieser Vermerk gelöscht, damit die vorige Antwort nicht als Einwilligung der nächsten Person gilt.</p>
+<p>Öffne im Spiel unter „Datenschutz“ den Punkt „Werbung und Kontakt“. Wenn „Werbe-Datenschutz“ angezeigt wird, kannst du dort deine Auswahl für Werbung ändern.</p>
+<p>Lies dazu, <a href="https://policies.google.com/technologies/partner-sites?hl=de">welche Informationen Google aus Partner-Apps erhält</a>, und die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+</section>
+<section>
+<h2>Hinweise zu Updates</h2>
+<p>Beim Start und zu anderen Zeitpunkten fragt das Spiel beim Store nach Updates. Unter Android sendet Google Play Geräteinformationen, die App-Version und eine Liste der installierten App-Komponenten an Google. Die Übertragung ist verschlüsselt. Die Daten dienen dazu, Verfügbarkeit und Größe eines Updates zu prüfen. Auf dem iPhone liest das Spiel öffentliche Informationen des App Store aus. Der Entwickler erhält diese Daten nicht.</p>
+</section>
+<section>
+<h2>Kauf und Wiederherstellung auf dem iPhone</h2>
+<p>Die Android-Version bietet keine In-App-Käufe an und verarbeitet keine Kaufdaten.</p>
+<p>Auf dem iPhone wickelt der App Store die Zahlung für „Ohne Werbung“ ab. Das Spiel prüft über den Store den Status von Käufen, Wiederherstellungen und Erstattungen sowie Transaktionsdaten, um die Vorteile freizuschalten. Wenn eine Genehmigung aussteht, wird der Beginn der Wartezeit auf dem Gerät gespeichert, damit derselbe Vorgang nicht erneut ausgelöst wird.</p>
+<p>Apple kann Transaktions- und Diagnosedaten verarbeiten, um Käufe zu prüfen, Betrug zu verhindern und Funktionsprobleme zu untersuchen. Der Entwickler erhält weder Kartennummern noch Store-Passwörter. Auch wenn du die App löschst, verwaltet Apple weiterhin die Transaktionsdaten des Stores.</p>
+<p>Siehe die <a href="https://www.apple.com/de/legal/privacy/">Datenschutzerklärung von Apple</a> und die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+</section>
+<section>
+<h2>Externe Websites und Kontakt</h2>
+<p>Externe Websites öffnen sich im Browser. Andere können deine Beiträge im Forum sehen. Poste keine persönlichen Daten. Bei der Nutzung externer Dienste gelten die Bedingungen des jeweiligen Dienstes.</p>
+<p>Per E-Mail erhaltene Kontaktdaten und Nachrichten nutzen wir zur Beantwortung von Anfragen und zur Fehlersuche. Sobald sie für die Bearbeitung nicht mehr erforderlich sind, löschen wir sie, sofern keine gesetzliche Aufbewahrungspflicht besteht. Die Speicherfristen und Löschverfahren externer Dienste findest du in den Richtlinien der jeweiligen Anbieter.</p>
+</section>
+<section class="card">
+<h2>Auskunft und Löschung deiner Daten</h2>
+<p>Hikachof <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２の個人情報について">hikachofaw@gmail.com</a></p>
+<p>Änderungen veröffentlichen wir auf dieser Seite.</p>
+<p><a href="index.html?lang=de#de">Zur Spielhilfe</a></p>
+</section>
+</article>
+<article lang="fr" class="copy">
+<h1>Politique de confidentialité</h1>
+<p class="lead">Hikachof explique ici quelles informations sont traitées dans le jeu mobile Peek-a-Bolt 2 Coffre à jouets et dans quel but.</p>
+<time datetime="2026-12-23">En vigueur depuis le 23 décembre 2026</time>
+<section>
+<h2>Données de jeu et réglage de l’âge</h2>
+<p>Pas besoin de créer un compte propre au jeu. La progression dans les niveaux, les pièces, les vies et les préférences comme le réglage du son sont enregistrées sur l’appareil. Ces données de jeu ne sont pas envoyées aux serveurs du développeur. Pour les effacer de ton appareil, efface les données de l’app ou supprime l’app.</p>
+<p>Sur iPhone (à partir de la version 1.0.3), si tu participes au classement, le jeu transmet à Game Center d’Apple le niveau le plus élevé que tu as terminé. Les autres joueurs peuvent voir ton pseudo Game Center et ton résultat. Apple conserve ces informations même si tu supprimes l’app. Si tu autorises l’accès à ta liste d’amis, leurs pseudos et leurs résultats figurent dans le classement.</p>
+<p>Au début, choisis la tranche d’âge de la personne qui joue. Nous n’enregistrons ni l’âge exact ni la date de naissance. L’appareil garde en mémoire si des mesures de protection sont nécessaires. Ce choix détermine la gestion des publicités et l’affichage des liens externes. Sur iPhone, il détermine aussi l’affichage des boutons d’achat et de restauration. Les protections s’appliquent aux moins de 18 ans et aux personnes qui choisissent « Ne pas répondre ». Tu peux changer de joueur dans « Options » sur la carte.</p>
+</section>
+<section>
+<h2>Publicités et choix de confidentialité</h2>
+<p>Nous utilisons Google AdMob pour proposer le jeu gratuitement. Une fois la tranche d’âge choisie et, sur iPhone, l’état de l’achat vérifié, Google et les fournisseurs de publicité peuvent collecter et partager ton adresse IP et la zone géographique approximative qu’ils en déduisent, des identifiants de l’appareil et de l’app, des données d’utilisation comme les affichages de publicités, les appuis et la lecture de vidéos, ainsi que des données de diagnostic sur les plantages et les performances. Ces informations servent à diffuser les publicités, à mesurer leur efficacité, à prévenir la fraude et à étudier les dysfonctionnements.</p>
+<p>Nous ne demandons pas de publicités ciblées selon les centres d’intérêt. Quand les protections sont activées, nous appliquons les restrictions prévues pour les enfants et interrompons les publicités si nous ne pouvons pas confirmer ces protections. Sur iPhone, dès que l’achat « Sans publicité » est confirmé, nous cessons de charger et d’afficher des publicités.</p>
+<p>Sur iPhone, seules les personnes qui choisissent 18 ans ou plus voient une demande d’autorisation de suivi, une seule fois, avant le chargement des publicités. Uniquement avec leur accord, l’identifiant publicitaire de l’appareil peut être associé à des informations provenant d’apps et de sites d’autres sociétés pour afficher des publicités et mesurer leur efficacité. Même en cas de refus, tous les niveaux restent gratuits. Tu peux modifier ton choix à tout moment dans les réglages de l’iPhone. Nous ne posons pas la question aux moins de 18 ans ni aux personnes qui choisissent « Ne pas répondre », et nous n’utilisons pas cet identifiant dans leur cas.</p>
+<p>Nous utilisons la User Messaging Platform de Google pour vérifier le consentement. Quand tu réponds sur l’écran de consentement, nous enregistrons sur l’appareil un indicateur précisant que la personne qui joue a répondu. L’option « Changer de joueur » efface cet indicateur pour éviter que la réponse précédente ne vaille consentement pour la personne suivante.</p>
+<p>Dans le jeu, ouvre « Vie privée », puis « Pubs et contact ». Si l’option « Confidentialité des pubs » apparaît, tu peux y modifier tes choix publicitaires.</p>
+<p>Consulte <a href="https://policies.google.com/technologies/partner-sites?hl=fr">les informations que Google obtient des apps partenaires</a> et <a href="https://policies.google.com/privacy?hl=fr">les règles de confidentialité de Google</a>.</p>
+</section>
+<section>
+<h2>Notifications de mise à jour</h2>
+<p>Au démarrage et à d’autres moments, le jeu interroge la boutique pour vérifier si une nouvelle version est disponible. Sur Android, Google Play envoie à Google des informations sur l’appareil, la version de l’app et la liste des composants installés de l’app. Ces données sont transmises sous forme chiffrée pour vérifier la disponibilité et la taille d’une mise à jour. Sur iPhone, le jeu consulte les informations publiques de l’App Store. Le développeur ne reçoit pas ces données.</p>
+</section>
+<section>
+<h2>Achat et restauration sur iPhone</h2>
+<p>La version Android ne propose pas d’achats intégrés et ne traite aucune donnée d’achat.</p>
+<p>Sur iPhone, l’App Store traite le paiement de « Sans publicité ». Le jeu vérifie auprès de la boutique l’état des achats, des restaurations et des remboursements ainsi que les données des transactions pour appliquer les avantages. En cas d’attente d’approbation, l’heure de début d’attente est enregistrée sur l’appareil afin d’éviter de répéter la même opération.</p>
+<p>Apple peut traiter les informations de transaction et de diagnostic nécessaires pour vérifier les achats, prévenir la fraude et étudier les problèmes de fonctionnement. Le développeur ne reçoit ni les numéros de carte ni les mots de passe de la boutique. Apple continue de gérer l’historique des transactions de la boutique même si tu supprimes l’app.</p>
+<p>Consulte <a href="https://www.apple.com/fr/legal/privacy/">la politique de confidentialité d’Apple</a> et <a href="https://policies.google.com/privacy?hl=fr">les règles de confidentialité de Google</a>.</p>
+</section>
+<section>
+<h2>Sites externes et contact</h2>
+<p>Les sites externes s’ouvrent dans le navigateur. Les autres personnes peuvent voir ce que tu publies sur le forum. N’y publie pas de données personnelles. Les règles propres à chaque service externe s’appliquent quand tu l’utilises.</p>
+<p>Nous utilisons les coordonnées et les messages reçus par e-mail pour répondre aux demandes et rechercher les causes des problèmes. Nous les supprimons dès qu’ils ne sont plus nécessaires au traitement de la demande, sauf si la loi impose de les conserver. Pour les durées de conservation et les modalités de suppression propres aux services externes, consulte la politique de chaque fournisseur.</p>
+</section>
+<section class="card">
+<h2>Demandes d’accès aux données ou de suppression</h2>
+<p>Hikachof <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２の個人情報について">hikachofaw@gmail.com</a></p>
+<p>Toute modification sera publiée sur cette page.</p>
+<p><a href="index.html?lang=fr#fr">Accéder à l’aide du jeu</a></p>
+</section>
+</article>
 </main>
-<footer><span>© 2026 Hikachof</span><a href="#top">このページの先頭へ</a></footer>
+<footer class="copy" lang="ja"><span>© 2026 Hikachof</span><a href="#top">このページの先頭へ</a></footer>
+<footer class="copy" lang="en"><span>© 2026 Hikachof</span><a href="#top">Back to top</a></footer>
+<footer class="copy" lang="ko"><span>© 2026 Hikachof</span><a href="#top">맨 위로</a></footer>
+<footer class="copy" lang="zh-Hant"><span>© 2026 Hikachof</span><a href="#top">回到頁首</a></footer>
+<footer class="copy" lang="es"><span>© 2026 Hikachof</span><a href="#top">Volver arriba</a></footer>
+<footer class="copy" lang="pt-BR"><span>© 2026 Hikachof</span><a href="#top">Voltar ao topo</a></footer>
+<footer class="copy" lang="de"><span>© 2026 Hikachof</span><a href="#top">Nach oben</a></footer>
+<footer class="copy" lang="fr"><span>© 2026 Hikachof</span><a href="#top">Haut de page</a></footer>
 </body>
 </html>

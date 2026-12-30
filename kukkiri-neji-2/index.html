@@ -27,14 +27,104 @@ section{padding:1.5rem 0;border-bottom:1px solid var(--rim)}
 .card{padding:1.45rem;margin:1.75rem 0 0;background:#fffefa;border:1px solid var(--rim);border-radius:1.45rem;box-shadow:0 .28rem #edcf9e}
 footer{padding-block:2.3rem;color:#695069;font-size:.9rem}
 time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
+
+.langbar{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;flex-wrap:wrap;max-width:47rem;margin:0 auto;padding:.9rem clamp(1.1rem,5vw,2.6rem) 0;color:var(--sea);font-size:.9rem}
+.langbar select{display:none;max-width:100%;min-height:2.75rem;font:inherit;font-weight:650;color:var(--sea);border:1px solid var(--rim);border-radius:.8rem;padding:.4rem .75rem;background:#fffefa}
+.langbar select:focus-visible{outline:3px solid #823675;outline-offset:4px}
+.js .langbar select{display:block}
+.js .copy{display:none}
+.js[lang="ja"] header[lang="ja"],.js[lang="ja"] footer[lang="ja"]{display:flex}
+.js[lang="ja"] article[lang="ja"]{display:block}
+.js[lang="en"] header[lang="en"],.js[lang="en"] footer[lang="en"]{display:flex}
+.js[lang="en"] article[lang="en"]{display:block}
+.js[lang="ko"] header[lang="ko"],.js[lang="ko"] footer[lang="ko"]{display:flex}
+.js[lang="ko"] article[lang="ko"]{display:block}
+.js[lang="zh-Hant"] header[lang="zh-Hant"],.js[lang="zh-Hant"] footer[lang="zh-Hant"]{display:flex}
+.js[lang="zh-Hant"] article[lang="zh-Hant"]{display:block}
+.js[lang="es"] header[lang="es"],.js[lang="es"] footer[lang="es"]{display:flex}
+.js[lang="es"] article[lang="es"]{display:block}
+.js[lang="pt-BR"] header[lang="pt-BR"],.js[lang="pt-BR"] footer[lang="pt-BR"]{display:flex}
+.js[lang="pt-BR"] article[lang="pt-BR"]{display:block}
+.js[lang="de"] header[lang="de"],.js[lang="de"] footer[lang="de"]{display:flex}
+.js[lang="de"] article[lang="de"]{display:block}
+.js[lang="fr"] header[lang="fr"],.js[lang="fr"] footer[lang="fr"]{display:flex}
+.js[lang="fr"] article[lang="fr"]{display:block}
+:root:not(.js):has(#ja:target) .copy:not([lang="ja"]){display:none}
+:root:not(.js):has(#en:target) .copy:not([lang="en"]){display:none}
+:root:not(.js):has(#ko:target) .copy:not([lang="ko"]){display:none}
+:root:not(.js):has(#zh-Hant:target) .copy:not([lang="zh-Hant"]){display:none}
+:root:not(.js):has(#es:target) .copy:not([lang="es"]){display:none}
+:root:not(.js):has(#pt-BR:target) .copy:not([lang="pt-BR"]){display:none}
+:root:not(.js):has(#de:target) .copy:not([lang="de"]){display:none}
+:root:not(.js):has(#fr:target) .copy:not([lang="fr"]){display:none}
 </style>
+<script>
+(() => {
+  const languages = ['ja','en','ko','zh-Hant','es','pt-BR','de','fr'];
+  const url = new URL(location.href);
+  const active = url.searchParams.get('lang');
+  const match = code => {
+    const key = String(code || '').replace(/_/g, '-').toLowerCase().split('-')[0];
+    return languages.find(lang => lang.toLowerCase().split('-')[0] === key);
+  };
+  const lang = match(active) || match(navigator.language) || 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.className = 'js';
+  document.addEventListener('DOMContentLoaded', () => {
+    const current = document.getElementById(lang);
+    document.title = current.dataset.title;
+    document.querySelector('meta[name="description"]').content = current.dataset.description;
+    const select = document.querySelector('select');
+    select.value = lang;
+    select.setAttribute('aria-label',current.dataset.label);
+    select.addEventListener('change', () => {
+      url.searchParams.set('lang',select.value);
+      url.hash = '';
+      location.assign(url.href);
+    });
+    window.addEventListener('pageshow', () => {select.value = lang;});
+  });
+})();
+</script>
 </head>
 <body id="top">
-<header>
+
+<header class="copy" id="ja" lang="ja" data-title="サポート｜くっきりネジ2 わくわくおもちゃ箱｜Hikachof" data-description="くっきりネジ2 わくわくおもちゃ箱の遊び方、体力とお助け、iPhone版の購入と復元、お問い合わせ。" data-label="言語">
 <strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>くっきりネジ2<small>わくわくおもちゃ箱</small></span></strong>
-<nav aria-label="この作品のご案内"><a href="./" aria-current="page">サポート</a><a href="privacy.html">プライバシー</a></nav>
+<nav aria-label="この作品のご案内"><a href="index.html?lang=ja#ja" aria-current="page">サポート</a><a href="privacy.html?lang=ja#ja">プライバシー</a></nav>
 </header>
+<header class="copy" id="en" lang="en" data-title="Support | Peek-a-Bolt 2 Toy Box Surprise | Hikachof" data-description="How to play Peek-a-Bolt 2, get lives and help, make or restore a purchase on iPhone, and contact support." data-label="Language">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Toy Box Surprise</small></span></strong>
+<nav aria-label="Game information"><a href="index.html?lang=en#en" aria-current="page">Support</a><a href="privacy.html?lang=en#en">Privacy</a></nav>
+</header>
+<header class="copy" id="ko" lang="ko" data-title="고객 지원 | Peek-a-Bolt 2 두근두근 장난감 상자 | Hikachof" data-description="Peek-a-Bolt 2의 플레이 방법, 라이프와 도움 기능, iPhone에서의 구매 및 복원 방법과 문의처를 안내합니다." data-label="언어">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>두근두근 장난감 상자</small></span></strong>
+<nav aria-label="게임 안내"><a href="index.html?lang=ko#ko" aria-current="page">고객 지원</a><a href="privacy.html?lang=ko#ko">개인정보</a></nav>
+</header>
+<header class="copy" id="zh-Hant" lang="zh-Hant" data-title="支援 | Peek-a-Bolt 2 歡樂玩具箱 | Hikachof" data-description="查看 Peek-a-Bolt 2 的玩法、愛心與幫手、iPhone 版購買和恢復購買的方法，以及聯絡方式。" data-label="語言">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>歡樂玩具箱</small></span></strong>
+<nav aria-label="遊戲資訊"><a href="index.html?lang=zh-Hant#zh-Hant" aria-current="page">支援</a><a href="privacy.html?lang=zh-Hant#zh-Hant">隱私權</a></nav>
+</header>
+<header class="copy" id="es" lang="es" data-title="Ayuda | Peek-a-Bolt 2 Caja de juguetes | Hikachof" data-description="Cómo jugar a Peek-a-Bolt 2, conseguir vidas y ayudas, comprar o restaurar compras en iPhone y contactar con nosotros." data-label="Idioma">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Caja de juguetes</small></span></strong>
+<nav aria-label="Información del juego"><a href="index.html?lang=es#es" aria-current="page">Ayuda</a><a href="privacy.html?lang=es#es">Privacidad</a></nav>
+</header>
+<header class="copy" id="pt-BR" lang="pt-BR" data-title="Suporte | Peek-a-Bolt 2 Brinquedos | Hikachof" data-description="Como jogar Peek-a-Bolt 2, conseguir vidas e ajudas, fazer ou restaurar uma compra no iPhone e falar com o suporte." data-label="Idioma">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Brinquedos</small></span></strong>
+<nav aria-label="Informações do jogo"><a href="index.html?lang=pt-BR#pt-BR" aria-current="page">Suporte</a><a href="privacy.html?lang=pt-BR#pt-BR">Privacidade</a></nav>
+</header>
+<header class="copy" id="de" lang="de" data-title="Hilfe | Peek-a-Bolt 2 Spielzeugkiste | Hikachof" data-description="Spieltipps, Leben und Hilfen in Peek-a-Bolt 2, Kauf und Wiederherstellung auf dem iPhone sowie Kontakt zum Support." data-label="Sprache">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Spielzeugkiste</small></span></strong>
+<nav aria-label="Spielinformationen"><a href="index.html?lang=de#de" aria-current="page">Hilfe</a><a href="privacy.html?lang=de#de">Datenschutz</a></nav>
+</header>
+<header class="copy" id="fr" lang="fr" data-title="Aide | Peek-a-Bolt 2 Coffre à jouets | Hikachof" data-description="Comment jouer à Peek-a-Bolt 2, obtenir des vies et des aides, acheter ou restaurer un achat sur iPhone et nous contacter." data-label="Langue">
+<strong><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffcc42" stroke="#b96a15" stroke-width="2.2" d="M32 4C39 4 40 18 45 19C50 21 60 18 61 26C62 32 51 36 50 41C49 46 56 56 49 59C43 62 37 53 32 53S21 62 15 59C8 56 15 46 14 41C13 36 2 32 3 26C4 18 14 21 19 19C24 18 25 4 32 4Z"/><path d="M9 26L18 25M25 19L30 10" stroke="#fff3a6" stroke-width="4" stroke-linecap="round"/><path d="M32 25V43M23 34H41" stroke="#a35923" stroke-width="6.5" stroke-linecap="round"/></svg><span>Peek-a-Bolt 2<small>Coffre à jouets</small></span></strong>
+<nav aria-label="Informations sur le jeu"><a href="index.html?lang=fr#fr" aria-current="page">Aide</a><a href="privacy.html?lang=fr#fr">Confidentialité</a></nav>
+</header>
+<div class="langbar"><select aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="es" lang="es">Español</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option></select>
+<noscript><a href="#ja" lang="ja">日本語</a> · <a href="#en" lang="en">English</a> · <a href="#ko" lang="ko">한국어</a> · <a href="#zh-Hant" lang="zh-Hant">繁體中文</a> · <a href="#es" lang="es">Español</a> · <a href="#pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="#de" lang="de">Deutsch</a> · <a href="#fr" lang="fr">Français</a></noscript></div>
 <main>
+<article lang="ja" class="copy">
 <h1>サポート</h1>
 <p class="lead">『くっきりネジ2 わくわくおもちゃ箱』で困ったときの遊び方と、お問い合わせ先をまとめました。</p>
 <section>
@@ -50,6 +140,7 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <section>
 <h2>広告とアプリ内購入</h2>
 <p>iPhone版もAndroid版も、全100面を無料で遊べます。Android版は広告付きで、アプリ内購入はありません。</p>
+<p>iPhone版1.0.2で「広告なし」を新しく購入できるのは、日本円で決済するApp Storeのみです。</p>
 <p>iPhone版では「広告なし」を800円で一度購入すると、バナー・全画面広告・動画広告がすべて消えます。動画の代わりにボタンでお助けや体力を受け取れます。体力の受け取りは購入後も１日５回までです。</p>
 <p>再インストール後は、購入したときと同じApple Accountでサインインして、マップ右上の「設定」から「広告なし・作品情報」を開き、「購入を復元する」を押してください。購入と手動の復元は18歳以上の設定で利用できます。</p>
 <p>初代『くっきりネジ』の購入やプレイ記録は引き継げません。</p>
@@ -62,9 +153,241 @@ time{display:block;margin-top:.75rem;color:#695069;font-size:.9rem}
 <h2>お問い合わせ</h2>
 <p>メールで <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２のお問い合わせ">hikachofaw@gmail.com</a> へご連絡ください。</p>
 <p>端末名、OSとゲームのバージョン、ステージ番号、起きたことを添えていただけると調査に役立ちます。パスワードやお支払い情報は送らないでください。</p>
-<p><a href="privacy.html">プライバシーポリシーを読む</a></p>
+<p><a href="privacy.html?lang=ja#ja">プライバシーポリシーを読む</a></p>
 </section>
+</article>
+<article lang="en" class="copy">
+<h1>Support</h1>
+<p class="lead">Find help with Peek-a-Bolt 2 Toy Box Surprise and get in touch if you’re stuck.</p>
+<section>
+<h2>Can’t remove a screw?</h2>
+<p>Drag to turn the toy until you can see the screw head. Pinch with two fingers to zoom in or out. Touch and hold a part without moving your finger to see through it until you let go.</p>
+<p>Match the screw’s color and symbol to a box at the top. If you get stuck, try “Hint” or “Undo”.</p>
+</section>
+<section>
+<h2>Lives and help</h2>
+<p>You lose one life when you fail a level and regain one every 30 minutes. Going back to the map won’t cost you a life. You can also use coins you collect in levels to get lives back.</p>
+<p>You can watch a video to regain a life up to five times a day. When you run out of help, watch a video for three more uses. Videos may be unavailable depending on your connection and ad availability.</p>
+</section>
+<section>
+<h2>Ads and in-app purchases</h2>
+<p>All 100 levels are free on both iPhone and Android. The Android version includes ads and has no in-app purchases.</p>
+<p>In version 1.0.2, new purchases of “No Ads” on iPhone are available only in App Store storefronts that use Japanese yen.</p>
+<p>On iPhone, a one-time purchase of “No Ads” for ¥800 removes all banners, full-screen ads and video ads. Tap a button to get help or lives instead of watching a video. You can still claim lives this way up to five times a day.</p>
+<p>After reinstalling, sign in with the same Apple Account you used to buy “No Ads”. Open “Settings” at the top right of the map, select “No ads · About” and tap “Restore purchase”. Purchases and manual restoration are available only when the player’s age group is set to 18 or older.</p>
+<p>Purchases and progress from the original Peek-a-Bolt don’t carry over.</p>
+</section>
+<section>
+<h2>Keeping your progress</h2>
+<p>Progress is saved on your device. Deleting the app or clearing its data also erases your progress. Restoring a purchase on iPhone does not bring back your level progress or coins.</p>
+</section>
+<section class="card">
+<h2>Contact us</h2>
+<p>Email <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２のお問い合わせ">hikachofaw@gmail.com</a>.</p>
+<p>Please include your device model, operating system and game versions, level number and what happened. Never send passwords or payment details.</p>
+<p><a href="privacy.html?lang=en#en">Read the privacy policy</a></p>
+</section>
+</article>
+<article lang="ko" class="copy">
+<h1>고객 지원</h1>
+<p class="lead">『Peek-a-Bolt 2 두근두근 장난감 상자』를 플레이하다 어려움이 생기면 아래 안내를 확인하거나 문의해 주세요.</p>
+<section>
+<h2>나사가 빠지지 않을 때</h2>
+<p>손가락으로 장난감을 돌려 나사 머리가 보이는 각도를 찾아보세요. 두 손가락을 벌리거나 오므리면 확대하거나 축소할 수 있어요. 부품을 움직이지 않고 길게 누르면 누르는 동안 안쪽이 비쳐 보여요.</p>
+<p>나사의 색과 기호가 위쪽 상자와 일치하는지 살펴보세요. 막히면 ‘힌트’나 ‘되돌리기’를 사용해 보세요.</p>
+</section>
+<section>
+<h2>라이프와 도움</h2>
+<p>스테이지에 실패하면 라이프가 하나 줄고, 30분마다 하나씩 회복돼요. 지도로 돌아가기만 하면 라이프가 줄지 않아요. 스테이지에서 모은 코인으로도 회복할 수 있어요.</p>
+<p>동영상을 보고 라이프를 회복하는 건 하루에 5번까지 가능해요. 도움을 모두 사용하면 동영상을 보고 3회분을 더 받을 수 있어요. 네트워크 상태나 광고 제공 상황에 따라 동영상을 볼 수 없을 때도 있어요.</p>
+</section>
+<section>
+<h2>광고 및 앱 내 구입</h2>
+<p>iPhone과 Android 모두 100개 스테이지를 전부 무료로 플레이할 수 있어요. Android 버전에는 광고가 있으며 앱 내 구입은 없어요.</p>
+<p>iPhone 1.0.2 버전에서는 일본 엔화로 결제하는 App Store에서만 ‘광고 제거’를 새로 구입할 수 있어요.</p>
+<p>iPhone에서 ‘광고 제거’를 800엔에 한 번 구입하면 배너, 전체 화면 광고, 동영상 광고가 모두 사라져요. 동영상을 보는 대신 버튼을 눌러 도움이나 라이프를 받을 수 있어요. 구입 후에도 이 방법으로 라이프를 받는 건 하루 5번까지예요.</p>
+<p>다시 설치한 뒤에는 구입할 때 쓴 Apple 계정으로 로그인하세요. 지도 오른쪽 위의 ‘설정’에서 ‘광고 제거 · 게임 정보’를 열고 ‘구매 복원’을 누르세요. 구입 및 수동 복원은 플레이어의 연령대가 만 18세 이상으로 설정된 경우에만 이용할 수 있어요.</p>
+<p>전작 『Peek-a-Bolt』의 구입 내역과 플레이 기록은 이어받을 수 없어요.</p>
+</section>
+<section>
+<h2>진행 기록을 보관하려면</h2>
+<p>플레이 기록은 기기에 저장돼요. 앱을 삭제하거나 앱 데이터를 지우면 진행 기록도 사라져요. iPhone에서 구입 내역을 복원해도 스테이지 기록이나 코인은 돌아오지 않아요.</p>
+</section>
+<section class="card">
+<h2>문의</h2>
+<p><a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２のお問い合わせ">hikachofaw@gmail.com</a> 주소로 이메일을 보내 주세요.</p>
+<p>기기 모델명, 운영 체제와 게임의 버전, 스테이지 번호, 발생한 문제를 알려 주시면 조사에 도움이 됩니다. 비밀번호나 결제 정보는 보내지 마세요.</p>
+<p><a href="privacy.html?lang=ko#ko">개인정보 처리방침 보기</a></p>
+</section>
+</article>
+<article lang="zh-Hant" class="copy">
+<h1>支援</h1>
+<p class="lead">玩《Peek-a-Bolt 2 歡樂玩具箱》時遇到困難嗎？請參考以下說明，或直接與我們聯絡。</p>
+<section>
+<h2>螺絲取不下來</h2>
+<p>用手指轉動玩具，找到看得見螺絲頭的角度。用兩指張開或捏合就能放大或縮小。按住零件不動，就能看透零件內部，直到放開手指為止。</p>
+<p>看看螺絲的顏色和符號是否和上方的盒子相符。卡關時也可以試試「提示」或「復原」。</p>
+</section>
+<section>
+<h2>愛心與幫手</h2>
+<p>挑戰失敗時會扣掉一顆愛心，每 30 分鐘恢復一顆。單純回到地圖不會扣愛心。也可以用關卡中收集的金幣恢復愛心。</p>
+<p>每天最多可以看 5 次影片來恢復愛心。幫手用完後，看一段影片就能再使用 3 次。視網路連線與廣告供應情況而定，有時可能無法觀看影片。</p>
+</section>
+<section>
+<h2>廣告與 App 內購買</h2>
+<p>iPhone 和 Android 版都能免費玩全部 100 關。Android 版含廣告，沒有 App 內購買項目。</p>
+<p>在 iPhone 版 1.0.2 中，只有使用日圓計價的 App Store 才能新購「免廣告」。</p>
+<p>在 iPhone 上一次支付 800 日圓購買「免廣告」，就能移除所有橫幅、全螢幕及影片廣告。之後只要點按按鈕就能領取幫手或愛心，不用看影片。購買後，透過這種方式領取愛心仍以每天 5 次為限。</p>
+<p>重新安裝後，請使用購買時的同一個 Apple 帳號登入。在地圖右上角的「設定」中開啟「免廣告・作品資訊」，點按「恢復購買」。只有將玩家年齡設為年滿 18 歲時，才能購買或手動恢復購買。</p>
+<p>初代《Peek-a-Bolt》的購買項目和遊戲紀錄無法轉移。</p>
+</section>
+<section>
+<h2>如何保留遊戲進度</h2>
+<p>遊戲紀錄儲存在裝置上。刪除 App 或清除 App 資料也會清除進度。在 iPhone 上恢復購買，並不會恢復關卡紀錄或金幣。</p>
+</section>
+<section class="card">
+<h2>聯絡我們</h2>
+<p>請寄電子郵件至 <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２のお問い合わせ">hikachofaw@gmail.com</a>。</p>
+<p>為方便調查，請附上裝置型號、作業系統和遊戲版本、關卡編號，以及問題發生的情況。請勿傳送密碼或付款資訊。</p>
+<p><a href="privacy.html?lang=zh-Hant#zh-Hant">閱讀隱私權政策</a></p>
+</section>
+</article>
+<article lang="es" class="copy">
+<h1>Ayuda</h1>
+<p class="lead">Aquí encontrarás consejos para jugar a Peek-a-Bolt 2 Caja de juguetes y cómo contactar con nosotros si necesitas ayuda.</p>
+<section>
+<h2>No consigo sacar un tornillo</h2>
+<p>Gira el juguete con el dedo hasta que veas la cabeza del tornillo. Separa o junta dos dedos para acercar o alejar la imagen. Mantén pulsada una pieza sin moverla para ver el interior hasta que sueltes el dedo.</p>
+<p>Compara el color y el símbolo del tornillo con los de las cajas de arriba. Si te atascas, prueba «Pista» o «Deshacer».</p>
+</section>
+<section>
+<h2>Vidas y ayudas</h2>
+<p>Pierdes una vida si fallas un nivel y recuperas una cada 30 minutos. Volver al mapa sin más no te cuesta ninguna vida. También puedes recuperarlas con las monedas que consigues en los niveles.</p>
+<p>Puedes ver un vídeo para recuperar una vida hasta 5 veces al día. Si te quedas sin ayudas, puedes ver un vídeo para conseguir 3 usos más. La disponibilidad de los vídeos depende de la conexión y de los anuncios disponibles.</p>
+</section>
+<section>
+<h2>Anuncios y compras dentro de la app</h2>
+<p>Puedes jugar gratis a los 100 niveles tanto en iPhone como en Android. La versión para Android incluye anuncios y no ofrece compras dentro de la app.</p>
+<p>En la versión 1.0.2 para iPhone, las nuevas compras de «Sin anuncios» solo están disponibles en tiendas del App Store que cobren en yenes japoneses.</p>
+<p>En iPhone, un pago único de 800 yenes por «Sin anuncios» elimina todos los anuncios de banner, a pantalla completa y en vídeo. En vez de ver vídeos, podrás pulsar un botón para conseguir ayudas y vidas. El límite para recibir vidas de este modo seguirá siendo de 5 veces al día.</p>
+<p>Tras reinstalar el juego, inicia sesión con la misma cuenta de Apple que usaste para comprar. Abre «Ajustes» en la esquina superior derecha del mapa, selecciona «Sin anuncios · Acerca de» y pulsa «Restaurar compra». Para comprar o restaurar la compra manualmente, la edad del jugador debe estar configurada en 18 años o más.</p>
+<p>Las compras y el progreso del primer Peek-a-Bolt no se transfieren a este juego.</p>
+</section>
+<section>
+<h2>Cómo conservar tu progreso</h2>
+<p>El progreso se guarda en el dispositivo. Si eliminas la app o borras sus datos, también se borra tu progreso. Restaurar la compra en iPhone no recupera el progreso de los niveles ni las monedas.</p>
+</section>
+<section class="card">
+<h2>Contacto</h2>
+<p>Escríbenos a <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２のお問い合わせ">hikachofaw@gmail.com</a>.</p>
+<p>Indica el modelo del dispositivo, las versiones del sistema operativo y del juego, el número de nivel y qué ha ocurrido. No envíes contraseñas ni datos de pago.</p>
+<p><a href="privacy.html?lang=es#es">Leer la política de privacidad</a></p>
+</section>
+</article>
+<article lang="pt-BR" class="copy">
+<h1>Suporte</h1>
+<p class="lead">Veja dicas para jogar Peek-a-Bolt 2 Brinquedos e saiba como entrar em contato se precisar de ajuda.</p>
+<section>
+<h2>Não consigo tirar um parafuso</h2>
+<p>Gire o brinquedo com o dedo até enxergar a cabeça do parafuso. Afaste ou aproxime dois dedos para ajustar o zoom. Toque em uma peça e segure sem movê-la para ver o interior até soltar o dedo.</p>
+<p>Compare a cor e o símbolo do parafuso com os das caixas na parte de cima da tela. Se não souber como continuar, tente usar “Dica” ou “Desfazer”.</p>
+</section>
+<section>
+<h2>Vidas e ajudas</h2>
+<p>Você perde uma vida quando falha em uma fase e recupera uma a cada 30 minutos. Só voltar ao mapa não custa nenhuma vida. Também dá para recuperar vidas com as moedas que você coleta nas fases.</p>
+<p>Você pode assistir a um vídeo para recuperar uma vida até 5 vezes por dia. Quando as ajudas acabarem, assista a um vídeo para ganhar mais 3 usos. Os vídeos podem ficar indisponíveis dependendo da conexão e da oferta de anúncios.</p>
+</section>
+<section>
+<h2>Anúncios e compras no app</h2>
+<p>Todas as 100 fases são gratuitas no iPhone e no Android. A versão para Android tem anúncios e não oferece compras no app.</p>
+<p>Na versão 1.0.2 para iPhone, novas compras de “Sem anúncios” só estão disponíveis em lojas da App Store que cobram em ienes japoneses.</p>
+<p>No iPhone, compre “Sem anúncios” uma única vez por 800 ienes para remover todos os banners, anúncios em tela cheia e anúncios em vídeo. Em vez de assistir a vídeos, você poderá tocar em um botão para receber ajudas e vidas. O limite para receber vidas dessa forma continua sendo de 5 vezes por dia.</p>
+<p>Depois de reinstalar o jogo, inicie sessão com a mesma Conta Apple usada na compra. Abra “Opções” no canto superior direito do mapa, selecione “Sem anúncios · Sobre” e toque em “Restaurar compra”. A compra e a restauração manual só ficam disponíveis quando a faixa etária do jogador está definida como 18 anos ou mais.</p>
+<p>As compras e o progresso do primeiro Peek-a-Bolt não são transferidos.</p>
+</section>
+<section>
+<h2>Como manter seu progresso</h2>
+<p>O progresso fica salvo no aparelho. Se você apagar o app ou limpar os dados dele, também perderá o progresso. Restaurar a compra no iPhone não recupera o progresso nas fases nem as moedas.</p>
+</section>
+<section class="card">
+<h2>Contato</h2>
+<p>Envie um e-mail para <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２のお問い合わせ">hikachofaw@gmail.com</a>.</p>
+<p>Para ajudar na investigação, informe o modelo do aparelho, as versões do sistema operacional e do jogo, o número da fase e o que aconteceu. Não envie senhas nem dados de pagamento.</p>
+<p><a href="privacy.html?lang=pt-BR#pt-BR">Ler a política de privacidade</a></p>
+</section>
+</article>
+<article lang="de" class="copy">
+<h1>Hilfe</h1>
+<p class="lead">Hier findest du Tipps für Peek-a-Bolt 2 Spielzeugkiste und erfährst, wie du uns bei Problemen erreichst.</p>
+<section>
+<h2>Eine Schraube lässt sich nicht lösen</h2>
+<p>Drehe das Spielzeug mit dem Finger, bis du den Schraubenkopf siehst. Ziehe zwei Finger auseinander oder zusammen, um die Ansicht zu vergrößern oder zu verkleinern. Halte den Finger ruhig auf ein Teil, um hindurchzusehen, bis du loslässt.</p>
+<p>Vergleiche Farbe und Symbol der Schraube mit den Kisten oben auf dem Bildschirm. Wenn du nicht weiterkommst, probiere „Tipp“ oder „Rückgängig“ aus.</p>
+</section>
+<section>
+<h2>Leben und Hilfen</h2>
+<p>Wenn du ein Level nicht schaffst, verlierst du ein Leben. Alle 30 Minuten erhältst du ein Leben zurück. Allein die Rückkehr zur Karte kostet kein Leben. Mit den Münzen aus den Leveln kannst du ebenfalls Leben auffüllen.</p>
+<p>Bis zu fünfmal am Tag kannst du dir ein Video ansehen, um ein Leben zurückzubekommen. Wenn du alle Hilfen aufgebraucht hast, erhältst du für ein Video drei weitere Einsätze. Ob Videos verfügbar sind, hängt von der Verbindung und dem Werbeangebot ab.</p>
+</section>
+<section>
+<h2>Werbung und In-App-Käufe</h2>
+<p>Auf dem iPhone und unter Android kannst du alle 100 Level kostenlos spielen. Die Android-Version enthält Werbung und bietet keine In-App-Käufe an.</p>
+<p>In der iPhone-Version 1.0.2 kannst du „Ohne Werbung“ nur in einem App Store neu kaufen, der in japanischen Yen abrechnet.</p>
+<p>Auf dem iPhone entfernt der einmalige Kauf von „Ohne Werbung“ für 800 Yen alle Banner, Vollbildanzeigen und Werbevideos. Statt ein Video anzusehen, kannst du auf eine Schaltfläche tippen, um Hilfen oder Leben zu erhalten. Auch nach dem Kauf erhältst du auf diese Weise höchstens fünfmal pro Tag ein Leben.</p>
+<p>Melde dich nach einer Neuinstallation mit demselben Apple Account an, den du beim Kauf verwendet hast. Öffne oben rechts auf der Karte „Optionen“, wähle „Ohne Werbung · Info“ und tippe auf „Kauf wiederherstellen“. Der Kauf und die manuelle Wiederherstellung sind nur mit der Alterseinstellung ab 18 Jahren verfügbar.</p>
+<p>Käufe und Fortschritte aus dem ersten Peek-a-Bolt lassen sich nicht übertragen.</p>
+</section>
+<section>
+<h2>So behältst du deinen Spielstand</h2>
+<p>Dein Spielstand wird auf deinem Gerät gespeichert. Wenn du die App oder ihre Daten löschst, geht auch dein Spielstand verloren. Die Wiederherstellung des Kaufs auf dem iPhone bringt weder den Levelfortschritt noch die Münzen zurück.</p>
+</section>
+<section class="card">
+<h2>Kontakt</h2>
+<p>Schreib uns an <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２のお問い合わせ">hikachofaw@gmail.com</a>.</p>
+<p>Bitte nenne uns das Gerätemodell, die Versionen von Betriebssystem und Spiel sowie die Levelnummer und beschreibe, was passiert ist. Sende keine Passwörter oder Zahlungsdaten.</p>
+<p><a href="privacy.html?lang=de#de">Datenschutzerklärung lesen</a></p>
+</section>
+</article>
+<article lang="fr" class="copy">
+<h1>Aide</h1>
+<p class="lead">Tu trouveras ici des conseils pour jouer à Peek-a-Bolt 2 Coffre à jouets et nos coordonnées en cas de difficulté.</p>
+<section>
+<h2>Je n’arrive pas à retirer une vis</h2>
+<p>Fais tourner le jouet avec le doigt jusqu’à voir la tête de la vis. Écarte ou rapproche deux doigts pour régler le zoom. Garde le doigt appuyé sur une pièce sans la déplacer pour voir à travers jusqu’à ce que tu relâches le doigt.</p>
+<p>Compare la couleur et le symbole de la vis avec ceux des boîtes en haut de l’écran. Si tu bloques, essaie « Indice » ou « Annuler ».</p>
+</section>
+<section>
+<h2>Vies et aides</h2>
+<p>Tu perds une vie quand tu rates un niveau et tu en récupères une toutes les 30 minutes. Le simple fait de revenir à la carte ne coûte pas de vie. Tu peux aussi récupérer des vies avec les pièces ramassées dans les niveaux.</p>
+<p>Tu peux regarder une vidéo pour récupérer une vie jusqu’à 5 fois par jour. Quand tu n’as plus d’aides, une vidéo te donne 3 utilisations supplémentaires. Les vidéos ne sont pas toujours disponibles, selon ta connexion et les publicités proposées.</p>
+</section>
+<section>
+<h2>Publicités et achats intégrés</h2>
+<p>Sur iPhone comme sur Android, les 100 niveaux sont gratuits. La version Android contient des publicités et ne propose pas d’achats intégrés.</p>
+<p>Dans la version 1.0.2 sur iPhone, les nouveaux achats de « Sans publicité » sont réservés aux boutiques de l’App Store qui facturent en yens japonais.</p>
+<p>Sur iPhone, l’achat unique de « Sans publicité » pour 800 yens supprime les bannières, les publicités en plein écran et les publicités vidéo. Au lieu de regarder une vidéo, appuie sur un bouton pour obtenir des aides ou des vies. Même après l’achat, tu peux recevoir une vie de cette façon jusqu’à 5 fois par jour.</p>
+<p>Après avoir réinstallé le jeu, connecte-toi avec le même compte Apple que lors de l’achat. Ouvre « Options » en haut à droite de la carte, sélectionne « Sans pub · À propos » et touche « Restaurer l’achat ». L’achat et la restauration manuelle ne sont possibles que si la tranche d’âge sélectionnée est de 18 ans ou plus.</p>
+<p>Les achats et la progression du premier Peek-a-Bolt ne sont pas transférés.</p>
+</section>
+<section>
+<h2>Conserver ta progression</h2>
+<p>Ta progression est enregistrée sur ton appareil. Supprimer l’app ou effacer ses données efface aussi ta progression. Sur iPhone, restaurer l’achat ne rétablit ni ta progression dans les niveaux ni tes pièces.</p>
+</section>
+<section class="card">
+<h2>Nous contacter</h2>
+<p>Écris-nous à <a href="mailto:hikachofaw@gmail.com?subject=くっきりネジ２のお問い合わせ">hikachofaw@gmail.com</a>.</p>
+<p>Pour nous aider à comprendre le problème, précise le modèle de ton appareil, les versions du système et du jeu, le numéro du niveau et ce qui s’est passé. N’envoie ni mot de passe ni information de paiement.</p>
+<p><a href="privacy.html?lang=fr#fr">Lire la politique de confidentialité</a></p>
+</section>
+</article>
 </main>
-<footer><span>© 2026 Hikachof</span><a href="#top">このページの先頭へ</a></footer>
+<footer class="copy" lang="ja"><span>© 2026 Hikachof</span><a href="#top">このページの先頭へ</a></footer>
+<footer class="copy" lang="en"><span>© 2026 Hikachof</span><a href="#top">Back to top</a></footer>
+<footer class="copy" lang="ko"><span>© 2026 Hikachof</span><a href="#top">맨 위로</a></footer>
+<footer class="copy" lang="zh-Hant"><span>© 2026 Hikachof</span><a href="#top">回到頁首</a></footer>
+<footer class="copy" lang="es"><span>© 2026 Hikachof</span><a href="#top">Volver arriba</a></footer>
+<footer class="copy" lang="pt-BR"><span>© 2026 Hikachof</span><a href="#top">Voltar ao topo</a></footer>
+<footer class="copy" lang="de"><span>© 2026 Hikachof</span><a href="#top">Nach oben</a></footer>
+<footer class="copy" lang="fr"><span>© 2026 Hikachof</span><a href="#top">Haut de page</a></footer>
 </body>
 </html>
